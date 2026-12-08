@@ -15,13 +15,16 @@ import { Route as AboutRouteImport } from './routes/about'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as BlogRouteImport } from './routes/blog'
 import { Route as CoursesRouteImport } from './routes/courses'
+import { Route as PathsRouteImport } from './routes/paths'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as StoreRouteImport } from './routes/store'
 import { Route as VerifyRouteImport } from './routes/verify'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
 import { Route as BlogSlugRouteImport } from './routes/blog_.$slug'
 import { Route as CoursesSlugRouteImport } from './routes/courses_.$slug'
 import { Route as VerifyCodeRouteImport } from './routes/verify_.$code'
+import { Route as AuthenticatedAdminCommunityRouteImport } from './routes/_authenticated/admin_.community'
 import { Route as AuthenticatedAdminContentRouteImport } from './routes/_authenticated/admin_.content'
 import { Route as AuthenticatedLearnCourseIdRouteImport } from './routes/_authenticated/learn.$courseId'
 import { Route as AuthenticatedQuizQuizIdRouteImport } from './routes/_authenticated/quiz.$quizId'
@@ -55,9 +58,19 @@ const CoursesRoute = CoursesRouteImport.update({
   path: '/courses',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PathsRoute = PathsRouteImport.update({
+  id: '/paths',
+  path: '/paths',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ResetPasswordRoute = ResetPasswordRouteImport.update({
   id: '/reset-password',
   path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StoreRoute = StoreRouteImport.update({
+  id: '/store',
+  path: '/store',
   getParentRoute: () => rootRouteImport,
 } as any)
 const VerifyRoute = VerifyRouteImport.update({
@@ -90,6 +103,12 @@ const VerifyCodeRoute = VerifyCodeRouteImport.update({
   path: '/verify/$code',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedAdminCommunityRoute =
+  AuthenticatedAdminCommunityRouteImport.update({
+    id: '/admin_/community',
+    path: '/admin/community',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedAdminContentRoute =
   AuthenticatedAdminContentRouteImport.update({
     id: '/admin_/content',
@@ -114,13 +133,16 @@ export interface FileRoutesByFullPath {
   '/auth': typeof AuthRoute
   '/blog': typeof BlogRoute
   '/courses': typeof CoursesRoute
+  '/paths': typeof PathsRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/store': typeof StoreRoute
   '/verify': typeof VerifyRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/courses/$slug': typeof CoursesSlugRoute
   '/verify/$code': typeof VerifyCodeRoute
+  '/admin/community': typeof AuthenticatedAdminCommunityRoute
   '/admin/content': typeof AuthenticatedAdminContentRoute
   '/learn/$courseId': typeof AuthenticatedLearnCourseIdRoute
   '/quiz/$quizId': typeof AuthenticatedQuizQuizIdRoute
@@ -131,13 +153,16 @@ export interface FileRoutesByTo {
   '/auth': typeof AuthRoute
   '/blog': typeof BlogRoute
   '/courses': typeof CoursesRoute
+  '/paths': typeof PathsRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/store': typeof StoreRoute
   '/verify': typeof VerifyRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/courses/$slug': typeof CoursesSlugRoute
   '/verify/$code': typeof VerifyCodeRoute
+  '/admin/community': typeof AuthenticatedAdminCommunityRoute
   '/admin/content': typeof AuthenticatedAdminContentRoute
   '/learn/$courseId': typeof AuthenticatedLearnCourseIdRoute
   '/quiz/$quizId': typeof AuthenticatedQuizQuizIdRoute
@@ -150,13 +175,16 @@ export interface FileRoutesById {
   '/auth': typeof AuthRoute
   '/blog': typeof BlogRoute
   '/courses': typeof CoursesRoute
+  '/paths': typeof PathsRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/store': typeof StoreRoute
   '/verify': typeof VerifyRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
   '/blog_/$slug': typeof BlogSlugRoute
   '/courses_/$slug': typeof CoursesSlugRoute
   '/verify_/$code': typeof VerifyCodeRoute
+  '/_authenticated/admin_/community': typeof AuthenticatedAdminCommunityRoute
   '/_authenticated/admin_/content': typeof AuthenticatedAdminContentRoute
   '/_authenticated/learn/$courseId': typeof AuthenticatedLearnCourseIdRoute
   '/_authenticated/quiz/$quizId': typeof AuthenticatedQuizQuizIdRoute
@@ -169,13 +197,16 @@ export interface FileRouteTypes {
     | '/auth'
     | '/blog'
     | '/courses'
+    | '/paths'
     | '/reset-password'
+    | '/store'
     | '/verify'
     | '/admin'
     | '/dashboard'
     | '/blog/$slug'
     | '/courses/$slug'
     | '/verify/$code'
+    | '/admin/community'
     | '/admin/content'
     | '/learn/$courseId'
     | '/quiz/$quizId'
@@ -186,13 +217,16 @@ export interface FileRouteTypes {
     | '/auth'
     | '/blog'
     | '/courses'
+    | '/paths'
     | '/reset-password'
+    | '/store'
     | '/verify'
     | '/admin'
     | '/dashboard'
     | '/blog/$slug'
     | '/courses/$slug'
     | '/verify/$code'
+    | '/admin/community'
     | '/admin/content'
     | '/learn/$courseId'
     | '/quiz/$quizId'
@@ -204,13 +238,16 @@ export interface FileRouteTypes {
     | '/auth'
     | '/blog'
     | '/courses'
+    | '/paths'
     | '/reset-password'
+    | '/store'
     | '/verify'
     | '/_authenticated/admin'
     | '/_authenticated/dashboard'
     | '/blog_/$slug'
     | '/courses_/$slug'
     | '/verify_/$code'
+    | '/_authenticated/admin_/community'
     | '/_authenticated/admin_/content'
     | '/_authenticated/learn/$courseId'
     | '/_authenticated/quiz/$quizId'
@@ -223,7 +260,9 @@ export interface RootRouteChildren {
   AuthRoute: typeof AuthRoute
   BlogRoute: typeof BlogRoute
   CoursesRoute: typeof CoursesRoute
+  PathsRoute: typeof PathsRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
+  StoreRoute: typeof StoreRoute
   VerifyRoute: typeof VerifyRoute
   BlogSlugRoute: typeof BlogSlugRoute
   CoursesSlugRoute: typeof CoursesSlugRoute
@@ -274,11 +313,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CoursesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/paths': {
+      id: '/paths'
+      path: '/paths'
+      fullPath: '/paths'
+      preLoaderRoute: typeof PathsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/reset-password': {
       id: '/reset-password'
       path: '/reset-password'
       fullPath: '/reset-password'
       preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/store': {
+      id: '/store'
+      path: '/store'
+      fullPath: '/store'
+      preLoaderRoute: typeof StoreRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/verify': {
@@ -323,6 +376,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof VerifyCodeRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/admin_/community': {
+      id: '/_authenticated/admin_/community'
+      path: '/admin/community'
+      fullPath: '/admin/community'
+      preLoaderRoute: typeof AuthenticatedAdminCommunityRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/admin_/content': {
       id: '/_authenticated/admin_/content'
       path: '/admin/content'
@@ -350,6 +410,7 @@ declare module '@tanstack/react-router' {
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedAdminRoute: typeof AuthenticatedAdminRoute
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
+  AuthenticatedAdminCommunityRoute: typeof AuthenticatedAdminCommunityRoute
   AuthenticatedAdminContentRoute: typeof AuthenticatedAdminContentRoute
   AuthenticatedLearnCourseIdRoute: typeof AuthenticatedLearnCourseIdRoute
   AuthenticatedQuizQuizIdRoute: typeof AuthenticatedQuizQuizIdRoute
@@ -358,6 +419,7 @@ interface AuthenticatedRouteRouteChildren {
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAdminRoute: AuthenticatedAdminRoute,
   AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
+  AuthenticatedAdminCommunityRoute: AuthenticatedAdminCommunityRoute,
   AuthenticatedAdminContentRoute: AuthenticatedAdminContentRoute,
   AuthenticatedLearnCourseIdRoute: AuthenticatedLearnCourseIdRoute,
   AuthenticatedQuizQuizIdRoute: AuthenticatedQuizQuizIdRoute,
@@ -373,7 +435,9 @@ const rootRouteChildren: RootRouteChildren = {
   AuthRoute: AuthRoute,
   BlogRoute: BlogRoute,
   CoursesRoute: CoursesRoute,
+  PathsRoute: PathsRoute,
   ResetPasswordRoute: ResetPasswordRoute,
+  StoreRoute: StoreRoute,
   VerifyRoute: VerifyRoute,
   BlogSlugRoute: BlogSlugRoute,
   CoursesSlugRoute: CoursesSlugRoute,

@@ -37,3 +37,5 @@ use the editor.
 - Keep colors, fonts, and shared visual styling in the global design system and media in asset pointers, so all public and private screens share a consistent theme.
 - Quiz answers live only in quiz_questions (admin-only RLS); students get questions and grading through security-definer functions, so correct answers never reach the browser before submission.
 - Certificates are issued only by the claim_certificate database function, which checks all lessons and quizzes, so completion can't be faked from the client.
+- Product download links live in admin-only product_files and are released only by get_product_download to owners, so the store never exposes files to non-buyers.
+- Points and badges are computed from progress, passed quizzes and certificates in src/lib/growth.ts, not stored, so they can't drift or be faked.

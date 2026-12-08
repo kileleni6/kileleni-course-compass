@@ -112,6 +112,73 @@ export type Database = {
           },
         ]
       }
+      comments: {
+        Row: {
+          author_name: string
+          body: string
+          created_at: string
+          id: string
+          status: string
+          target_id: string
+          target_type: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          author_name?: string
+          body: string
+          created_at?: string
+          id?: string
+          status?: string
+          target_id: string
+          target_type: string
+          user_id: string
+        }
+        Update: {
+          author_name?: string
+          body?: string
+          created_at?: string
+          id?: string
+          status?: string
+          target_id?: string
+          target_type?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "comments_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      coupons: {
+        Row: {
+          active: boolean
+          code: string
+          created_at: string
+          expires_at: string | null
+          percent_off: number
+        }
+        ComputedFields: never
+        Insert: {
+          active?: boolean
+          code: string
+          created_at?: string
+          expires_at?: string | null
+          percent_off: number
+        }
+        Update: {
+          active?: boolean
+          code?: string
+          created_at?: string
+          expires_at?: string | null
+          percent_off?: number
+        }
+        Relationships: []
+      }
       course_reviews: {
         Row: {
           comment: string
@@ -253,6 +320,37 @@ export type Database = {
           },
         ]
       }
+      learning_paths: {
+        Row: {
+          course_ids: string[]
+          created_at: string
+          description: string
+          id: string
+          slug: string
+          status: string
+          title: string
+        }
+        ComputedFields: never
+        Insert: {
+          course_ids?: string[]
+          created_at?: string
+          description?: string
+          id?: string
+          slug: string
+          status?: string
+          title: string
+        }
+        Update: {
+          course_ids?: string[]
+          created_at?: string
+          description?: string
+          id?: string
+          slug?: string
+          status?: string
+          title?: string
+        }
+        Relationships: []
+      }
       lesson_progress: {
         Row: {
           completed: boolean
@@ -357,6 +455,104 @@ export type Database = {
         Update: {
           created_at?: string
           email?: string
+        }
+        Relationships: []
+      }
+      product_files: {
+        Row: {
+          file_url: string
+          product_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          file_url: string
+          product_id: string
+        }
+        Update: {
+          file_url?: string
+          product_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "product_files_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: true
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      product_purchases: {
+        Row: {
+          created_at: string
+          product_id: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          product_id: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          product_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "product_purchases_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "product_purchases_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      products: {
+        Row: {
+          course_ids: string[]
+          created_at: string
+          description: string
+          id: string
+          image_key: string
+          kind: string
+          price_cents: number
+          slug: string
+          status: string
+          title: string
+        }
+        ComputedFields: never
+        Insert: {
+          course_ids?: string[]
+          created_at?: string
+          description?: string
+          id?: string
+          image_key?: string
+          kind?: string
+          price_cents?: number
+          slug: string
+          status?: string
+          title: string
+        }
+        Update: {
+          course_ids?: string[]
+          created_at?: string
+          description?: string
+          id?: string
+          image_key?: string
+          kind?: string
+          price_cents?: number
+          slug?: string
+          status?: string
+          title?: string
         }
         Relationships: []
       }
@@ -570,8 +766,11 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      check_coupon: { Args: { _code: string }; Returns: number }
       claim_certificate: { Args: { _course_id: string }; Returns: string }
+      claim_free_product: { Args: { _product_id: string }; Returns: undefined }
       enroll_free_course: { Args: { _course_id: string }; Returns: string }
+      get_product_download: { Args: { _product_id: string }; Returns: string }
       get_quiz_questions: {
         Args: { _quiz_id: string }
         Returns: {
