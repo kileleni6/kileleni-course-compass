@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application rules
+- Use TanStack leaf routes for public pages and the client-only `_authenticated` layout for private learning views, because browser sessions are unavailable during SSR.
+- Read public course data through server functions and Query loaders; use authenticated server functions and database RLS for all private writes, because UI gates alone do not secure data.
+- Keep course access in unique enrollment rows; free enrollment must validate the published zero-price course in the database, and paid enrollment must wait for a verified provider webhook.
+- Store administrator roles separately from editable profiles and validate them in every management operation, because students must not be able to escalate their privileges.
+- Keep colors, fonts, and shared visual styling in the global design system and media in asset pointers, so all public and private screens share a consistent theme.

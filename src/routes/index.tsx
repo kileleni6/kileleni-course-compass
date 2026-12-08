@@ -1,23 +1,20 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { useSuspenseQuery } from "@tanstack/react-query";
+import { useState, type FormEvent } from "react";
+import { ArrowRight, ArrowUpRight, Search, Sparkles, BookOpen, Award, PlayCircle, Code2, PenTool, Megaphone, BriefcaseBusiness, Camera, ChartNoAxesCombined, Check } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { CourseCard } from "@/components/course-card";
+import { coursesOptions } from "@/lib/learning.functions";
+import { heroImage, pageHead } from "@/lib/catalog";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
-export const Route = createFileRoute("/")({
-  component: Index,
-});
-
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
+export const Route = createFileRoute("/")({ head: () => pageHead("Courses for your next chapter", "Explore practical courses in design, development, marketing, and business. Learn at your own pace with Kileleni."), loader: ({ context }) => context.queryClient.ensureQueryData(coursesOptions()), component: Index });
+const categories = [{ name: "Design", icon: PenTool, copy: "Make something great" }, { name: "Development", icon: Code2, copy: "Build your next idea" }, { name: "Marketing", icon: Megaphone, copy: "Reach the right people" }, { name: "Business", icon: BriefcaseBusiness, copy: "Turn ideas into impact" }, { name: "Photography", icon: Camera, copy: "See a new perspective" }, { name: "Personal growth", icon: ChartNoAxesCombined, copy: "Invest in yourself" }];
 function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
+  const { data: courses } = useSuspenseQuery(coursesOptions());
+  const [query, setQuery] = useState("");
+  const [category, setCategory] = useState("All courses");
+  const navigate = useNavigate();
+  function search(e: FormEvent) { e.preventDefault(); void navigate({ to: "/courses", search: { q: query } }); }
+  const selected = category === "All courses" ? courses : courses.filter(c => c.category === category);
+  return <div className="page-enter"><section className="hero"><img src={heroImage} className="hero-image" alt="A learner exploring new ideas at her laptop" /><div className="container hero-content"><div className="eyebrow"><span className="w-5 border-t border-primary" />YOUR NEXT CHAPTER STARTS HERE</div><h1 className="mt-5">Big ambitions.<br />New skills.<br /><span>Endless possibilities.</span></h1><p className="hero-copy mt-5">Discover courses that turn curiosity into confidence.<br className="hidden sm:block" /> Learn from people who do it. Grow at your own pace.</p><form className="search-box mt-6" onSubmit={search}><Search size={19} className="text-muted-foreground" /><input aria-label="Search courses" placeholder="What do you want to learn?" value={query} onChange={e => setQuery(e.target.value)} /><Button type="submit" className="h-10 px-5">Find a course <ArrowRight /></Button></form><div className="hero-proof"><div className="mini-avatars" aria-hidden="true"><span className="mini-avatar">AK</span><span className="mini-avatar">JM</span><span className="mini-avatar">SC</span><span className="mini-avatar">DO</span></div><div><strong className="text-foreground">For curious minds everywhere.</strong><p className="mt-0.5">Your future self will thank you.</p></div></div></div></section><section className="benefit-strip"><div className="container grid grid-cols-2 md:grid-cols-4 gap-x-5 gap-y-5">{[{ icon: BookOpen, title: "Skills for the real world", text: "Practical knowledge. Lasting impact." }, { icon: Award, title: "Learn from the experts", text: "Experience worth learning from." }, { icon: PlayCircle, title: "Your pace. Your place.", text: "Make learning fit your life." }, { icon: Sparkles, title: "A fresh start, anytime", text: "There’s always more to discover." }].map(b => <div className="benefit" key={b.title}><b.icon /><div><strong>{b.title}</strong><p>{b.text}</p></div></div>)}</div></section><section className="section"><div className="container"><div className="flex justify-between items-center gap-4"><div><h2 className="section-title">Find your thing.</h2><p className="section-copy">A new interest. A career move. A passion worth pursuing.</p></div><Button asChild variant="link" className="hidden sm:inline-flex"><Link to="/courses" search={{}}>Explore all categories <ArrowUpRight /></Link></Button></div><div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 mt-6">{categories.map(c => <Link to="/courses" search={{ category: c.name }} className="category-tile flex-col items-start" key={c.name}><span className="category-icon"><c.icon size={21} /></span><div><h3 className="text-sm font-bold">{c.name}</h3><p className="text-[10px] text-muted-foreground mt-1">{c.copy}</p></div></Link>)}</div></div></section><section className="section pt-0"><div className="container"><div className="flex items-start justify-between gap-4"><div><div className="eyebrow mb-3">CURATED FOR YOUR CURIOSITY</div><h2 className="section-title">Your next favorite course.</h2><p className="section-copy">Get inspired. Get hands-on. Get a little closer to your goals.</p></div><Button asChild variant="outline" className="mt-5 hidden sm:inline-flex"><Link to="/courses" search={{}}>View all courses <ArrowUpRight /></Link></Button></div><div className="flex gap-7 mt-5 mb-6 border-b overflow-x-auto">{["All courses", "Design", "Development", "Marketing", "Business"].map(c => <Button variant="ghost" className="segment shrink-0" data-active={category === c} key={c} onClick={() => setCategory(c)}>{c}</Button>)}</div><div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">{selected.map(course => <CourseCard key={course.id} course={course} />)}</div><p className="text-[11px] text-muted-foreground mt-5 flex items-center gap-2"><Check size={13} /> Sample catalog · Your real courses and pricing will appear here.</p></div></section><section className="cta-band"><div className="container flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6"><div><div className="eyebrow mb-2">ONE SMALL STEP. A WHOLE NEW DIRECTION.</div><h2 className="section-title">Make room for what’s next.</h2><p className="section-copy">Start with a free course. See where your curiosity takes you.</p></div><Button asChild size="lg" className="h-12"><Link to="/courses" search={{ price: "free" }}>Start learning for free <ArrowRight /></Link></Button></div></section></div>;
 }
