@@ -14,6 +14,147 @@ export type Database = {
   }
   public: {
     Tables: {
+      blog_posts: {
+        Row: {
+          author: string
+          category: string
+          content: string
+          created_at: string
+          excerpt: string
+          id: string
+          image_key: string
+          published_at: string
+          seo_description: string
+          slug: string
+          status: string
+          tags: string[]
+          title: string
+        }
+        ComputedFields: never
+        Insert: {
+          author?: string
+          category?: string
+          content?: string
+          created_at?: string
+          excerpt?: string
+          id?: string
+          image_key?: string
+          published_at?: string
+          seo_description?: string
+          slug: string
+          status?: string
+          tags?: string[]
+          title: string
+        }
+        Update: {
+          author?: string
+          category?: string
+          content?: string
+          created_at?: string
+          excerpt?: string
+          id?: string
+          image_key?: string
+          published_at?: string
+          seo_description?: string
+          slug?: string
+          status?: string
+          tags?: string[]
+          title?: string
+        }
+        Relationships: []
+      }
+      certificates: {
+        Row: {
+          code: string
+          course_id: string
+          course_title: string
+          id: string
+          instructor: string
+          issued_at: string
+          student_name: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          code?: string
+          course_id: string
+          course_title: string
+          id?: string
+          instructor: string
+          issued_at?: string
+          student_name: string
+          user_id: string
+        }
+        Update: {
+          code?: string
+          course_id?: string
+          course_title?: string
+          id?: string
+          instructor?: string
+          issued_at?: string
+          student_name?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "certificates_course_id_fkey"
+            columns: ["course_id"]
+            isOneToOne: false
+            referencedRelation: "courses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "certificates_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      course_reviews: {
+        Row: {
+          comment: string
+          course_id: string
+          created_at: string
+          rating: number
+          reviewer_name: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          comment?: string
+          course_id: string
+          created_at?: string
+          rating: number
+          reviewer_name?: string
+          user_id: string
+        }
+        Update: {
+          comment?: string
+          course_id?: string
+          created_at?: string
+          rating?: number
+          reviewer_name?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "course_reviews_course_id_fkey"
+            columns: ["course_id"]
+            isOneToOne: false
+            referencedRelation: "courses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "course_reviews_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       courses: {
         Row: {
           category: string
@@ -203,6 +344,22 @@ export type Database = {
           },
         ]
       }
+      newsletter_subscribers: {
+        Row: {
+          created_at: string
+          email: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          email: string
+        }
+        Update: {
+          created_at?: string
+          email?: string
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           avatar_url: string | null
@@ -224,6 +381,136 @@ export type Database = {
           id?: string
         }
         Relationships: []
+      }
+      quiz_attempts: {
+        Row: {
+          answers: NonNullable<Json>
+          created_at: string
+          id: string
+          passed: boolean
+          quiz_id: string
+          score: number
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          answers?: NonNullable<Json>
+          created_at?: string
+          id?: string
+          passed: boolean
+          quiz_id: string
+          score: number
+          user_id: string
+        }
+        Update: {
+          answers?: NonNullable<Json>
+          created_at?: string
+          id?: string
+          passed?: boolean
+          quiz_id?: string
+          score?: number
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "quiz_attempts_quiz_id_fkey"
+            columns: ["quiz_id"]
+            isOneToOne: false
+            referencedRelation: "quizzes"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "quiz_attempts_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      quiz_questions: {
+        Row: {
+          correct_answers: string[]
+          explanation: string
+          id: string
+          kind: string
+          options: string[]
+          prompt: string
+          quiz_id: string
+          sort_order: number
+        }
+        ComputedFields: never
+        Insert: {
+          correct_answers?: string[]
+          explanation?: string
+          id?: string
+          kind: string
+          options?: string[]
+          prompt: string
+          quiz_id: string
+          sort_order?: number
+        }
+        Update: {
+          correct_answers?: string[]
+          explanation?: string
+          id?: string
+          kind?: string
+          options?: string[]
+          prompt?: string
+          quiz_id?: string
+          sort_order?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "quiz_questions_quiz_id_fkey"
+            columns: ["quiz_id"]
+            isOneToOne: false
+            referencedRelation: "quizzes"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      quizzes: {
+        Row: {
+          course_id: string
+          created_at: string
+          description: string
+          id: string
+          passing_score: number
+          sort_order: number
+          time_limit_minutes: number | null
+          title: string
+        }
+        ComputedFields: never
+        Insert: {
+          course_id: string
+          created_at?: string
+          description?: string
+          id?: string
+          passing_score?: number
+          sort_order?: number
+          time_limit_minutes?: number | null
+          title: string
+        }
+        Update: {
+          course_id?: string
+          created_at?: string
+          description?: string
+          id?: string
+          passing_score?: number
+          sort_order?: number
+          time_limit_minutes?: number | null
+          title?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "quizzes_course_id_fkey"
+            columns: ["course_id"]
+            isOneToOne: false
+            referencedRelation: "courses"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       user_roles: {
         Row: {
@@ -283,13 +570,36 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      claim_certificate: { Args: { _course_id: string }; Returns: string }
       enroll_free_course: { Args: { _course_id: string }; Returns: string }
+      get_quiz_questions: {
+        Args: { _quiz_id: string }
+        Returns: {
+          id: string
+          kind: string
+          options: string[]
+          prompt: string
+          sort_order: number
+        }[]
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
           _user_id: string
         }
         Returns: boolean
+      }
+      submit_quiz: { Args: { _answers: Json; _quiz_id: string }; Returns: Json }
+      subscribe_newsletter: { Args: { _email: string }; Returns: undefined }
+      verify_certificate: {
+        Args: { _code: string }
+        Returns: {
+          code: string
+          course_title: string
+          instructor: string
+          issued_at: string
+          student_name: string
+        }[]
       }
     }
     Enums: {

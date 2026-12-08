@@ -8,6 +8,13 @@
       "when": 1796726921004,
       "tag": "0000_core_learning_platform",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796728983817,
+      "tag": "0001_quizzes_certificates_reviews_blog",
+      "breakpoints": true
     }
   ]
 }

@@ -5,6 +5,8 @@
 - [x] Cloud accounts, private student profiles, and secure student dashboard.
 - [x] Free enrollment, protected lessons, saved courses, notes, and progress.
 - [x] Administrator-only course and lesson creation and publishing.
+- [x] Quizzes (4 question types, time limits, pass marks, retakes, explanations), certificates with public verification, course reviews.
+- [x] Blog with search, categories, tags, scheduling, sharing, related articles; newsletter sign-up; admin Blog and quizzes studio.
 - [x] Verify core flows and desktop/mobile layouts with a temporary test student and administrator.
 
 ## Pending launch dependencies
@@ -13,8 +15,8 @@
 - [ ] Initial administrator assignment — awaits confirmed account to grant administration access.
 
 ## Subsequent stages from the brief (not included in this foundation)
-- Quizzes, assessments, certificates, reviews, and discussion moderation.
-- Blog CMS, digital products and private downloads, coupons, bundles, newsletter.
+- Discussion and blog comment moderation.
+- Digital products and private downloads, coupons, bundles, newsletter.
 - Memberships, affiliate commissions and payouts, transactional emails, reports, instructor permissions.
 - AI assistant, learning paths, gamification, webinars, community.
 - Business-owned legal policies, refund terms, contact information, and launch security review.

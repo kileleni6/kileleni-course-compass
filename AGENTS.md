@@ -35,3 +35,5 @@ use the editor.
 - Keep course access in unique enrollment rows; free enrollment must validate the published zero-price course in the database, and paid enrollment must wait for a verified provider webhook.
 - Store administrator roles separately from editable profiles and validate them in every management operation, because students must not be able to escalate their privileges.
 - Keep colors, fonts, and shared visual styling in the global design system and media in asset pointers, so all public and private screens share a consistent theme.
+- Quiz answers live only in quiz_questions (admin-only RLS); students get questions and grading through security-definer functions, so correct answers never reach the browser before submission.
+- Certificates are issued only by the claim_certificate database function, which checks all lessons and quizzes, so completion can't be faked from the client.
