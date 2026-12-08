@@ -34,19 +34,19 @@ export const getDashboard = createServerFn({ method: "GET" }).middleware([requir
   return { profile: profile.data, enrollments: enrollments.data ?? [], wishlist: wishlist.data ?? [], progress: progress.data ?? [], lessons: lessons.data ?? [], isAdmin: role.data === true };
 });
 export const dashboardOptions = () => queryOptions({ queryKey: ["dashboard"], queryFn: () => getDashboard() });
-export const enrollFree = createServerFn({ method: "POST" }).middleware([requireSupabaseAuth]).inputValidator(z.object({ courseId: z.uuid() })).handler(async ({ data, context }) => {
+export const enrollFree = createServerFn({ method: "POST" }).middleware([requireSupabaseAuth]).inputValidator(z.object({ courseId: z.guid() })).handler(async ({ data, context }) => {
   const { error } = await context.supabase.rpc("enroll_free_course", { _course_id: data.courseId });
   if (error) throw new Error("Only published free courses can be enrolled in here.");
   return { courseId: data.courseId };
 });
-export const toggleWishlist = createServerFn({ method: "POST" }).middleware([requireSupabaseAuth]).inputValidator(z.object({ courseId: z.uuid() })).handler(async ({ data, context }) => {
+export const toggleWishlist = createServerFn({ method: "POST" }).middleware([requireSupabaseAuth]).inputValidator(z.object({ courseId: z.guid() })).handler(async ({ data, context }) => {
   const db = context.supabase;
   const { data: existing } = await db.from("wishlist").select("course_id").eq("course_id", data.courseId).eq("user_id", context.userId).maybeSingle();
   const result = existing ? await db.from("wishlist").delete().eq("course_id", data.courseId).eq("user_id", context.userId) : await db.from("wishlist").insert({ course_id: data.courseId, user_id: context.userId });
   if (result.error) throw new Error("Couldn't update your saved courses.");
   return { saved: !existing };
 });
-export const getLearning = createServerFn({ method: "GET" }).middleware([requireSupabaseAuth]).inputValidator(z.object({ courseId: z.uuid() })).handler(async ({ data, context }) => {
+export const getLearning = createServerFn({ method: "GET" }).middleware([requireSupabaseAuth]).inputValidator(z.object({ courseId: z.guid() })).handler(async ({ data, context }) => {
   const db = context.supabase;
   const { data: enrollment } = await db.from("enrollments").select("id").eq("user_id", context.userId).eq("course_id", data.courseId).maybeSingle();
   if (!enrollment) throw new Error("Enroll in this course before accessing lessons.");
@@ -68,7 +68,7 @@ export const getAdminCourses = createServerFn({ method: "GET" }).middleware([req
   return data ?? [];
 });
 export const adminOptions = () => queryOptions({ queryKey: ["admin-courses"], queryFn: () => getAdminCourses() });
-export const saveCourse = createServerFn({ method: "POST" }).middleware([requireSupabaseAuth]).inputValidator(z.object({ id: z.uuid().optional(), title: z.string().min(3).max(160), slug: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/), description: z.string().min(10), category: z.string().min(1), instructor: z.string().min(1), price_cents: z.number().int().min(0), duration_minutes: z.number().int().positive(), level: z.enum(["Beginner", "Intermediate", "Advanced"]), status: z.enum(["draft", "published"]), image_key: z.enum(["design", "code", "marketing", "business"]) })).handler(async ({ data, context }) => {
+export const saveCourse = createServerFn({ method: "POST" }).middleware([requireSupabaseAuth]).inputValidator(z.object({ id: z.guid().optional(), title: z.string().min(3).max(160), slug: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/), description: z.string().min(10), category: z.string().min(1), instructor: z.string().min(1), price_cents: z.number().int().min(0), duration_minutes: z.number().int().positive(), level: z.enum(["Beginner", "Intermediate", "Advanced"]), status: z.enum(["draft", "published"]), image_key: z.enum(["design", "code", "marketing", "business"]) })).handler(async ({ data, context }) => {
   const { data: allowed } = await context.supabase.rpc("has_role", { _user_id: context.userId, _role: "admin" });
   if (!allowed) throw new Error("Administrator access required.");
   const { id, ...course } = data;
@@ -76,7 +76,7 @@ export const saveCourse = createServerFn({ method: "POST" }).middleware([require
   if (result.error) throw new Error("Course could not be saved. Check that its URL is unique.");
   return result.data;
 });
-export const saveLesson = createServerFn({ method: "POST" }).middleware([requireSupabaseAuth]).inputValidator(z.object({ id: z.uuid().optional(), course_id: z.uuid(), title: z.string().min(3), content: z.string().min(5), section_title: z.string().min(1), position: z.number().int().min(0), duration_minutes: z.number().int().positive(), preview: z.boolean(), video_url: z.union([z.url().startsWith("https://"), z.literal("")]) })).handler(async ({ data, context }) => {
+export const saveLesson = createServerFn({ method: "POST" }).middleware([requireSupabaseAuth]).inputValidator(z.object({ id: z.uuid().optional(), course_id: z.guid(), title: z.string().min(3), content: z.string().min(5), section_title: z.string().min(1), position: z.number().int().min(0), duration_minutes: z.number().int().positive(), preview: z.boolean(), video_url: z.union([z.url().startsWith("https://"), z.literal("")]) })).handler(async ({ data, context }) => {
   const { data: allowed } = await context.supabase.rpc("has_role", { _user_id: context.userId, _role: "admin" });
   if (!allowed) throw new Error("Administrator access required.");
   const { id, ...lesson } = data;
