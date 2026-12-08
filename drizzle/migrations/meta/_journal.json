@@ -15,6 +15,13 @@
       "when": 1796728983817,
       "tag": "0001_quizzes_certificates_reviews_blog",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796736552534,
+      "tag": "0002_reviews_public_only_published",
+      "breakpoints": true
     }
   ]
 }
