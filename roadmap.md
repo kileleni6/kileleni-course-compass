@@ -19,5 +19,8 @@
 ## Subsequent stages from the brief (not included in this foundation)
 - Memberships, affiliate commissions and payouts, transactional emails, reports, instructor permissions.
 - AI assistant, webinars, community.
-- Business-owned legal policies, refund terms, contact information, and launch security review.- [ ] Translate the remaining page text (courses, lessons, dashboard) into all 8 languages — header, footer and checkout are done
+- [x] Legal pages (privacy, terms, refund), contact page, cookie banner.
+- [x] Portfolio page with admin editor; weekly AI blog by Mr. Kileleni (Mondays).
+- [ ] Store checkout for paid ebooks (TZS 10,000) via Snippe — courses already sell.
+- [ ] Owner: review the legal pages, and replace sample portfolio items with real ones.- [ ] Translate the remaining page text (home, courses, lessons, dashboard, store) into Swahili first, then the other 6 languages — header, footer, checkout, portfolio, cookie banner and legal pages are done
 - [ ] Owner: move Thinkific lesson videos to YouTube and paste links into each lesson

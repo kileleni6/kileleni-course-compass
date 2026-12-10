@@ -503,6 +503,43 @@ export type Database = {
         }
         Relationships: []
       }
+      portfolio_items: {
+        Row: {
+          created_at: string
+          description: string
+          id: string
+          image_url: string | null
+          kind: string
+          link_url: string | null
+          published: boolean
+          sort_order: number
+          title: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          description?: string
+          id?: string
+          image_url?: string | null
+          kind: string
+          link_url?: string | null
+          published?: boolean
+          sort_order?: number
+          title: string
+        }
+        Update: {
+          created_at?: string
+          description?: string
+          id?: string
+          image_url?: string | null
+          kind?: string
+          link_url?: string | null
+          published?: boolean
+          sort_order?: number
+          title?: string
+        }
+        Relationships: []
+      }
       product_files: {
         Row: {
           file_url: string

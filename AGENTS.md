@@ -43,3 +43,5 @@ use the editor.
 - Paid course access comes only from syncSnippePayment (src/lib/snippe.server.ts), which re-reads the status from Snippe's API, because webhook bodies are unsigned hints.
 - UI phrases go through src/lib/i18n.tsx (Swahili default, English fallback), so new strings stay translatable.
 - Lesson videos are YouTube/Vimeo links embedded via src/lib/video.ts, so hosting carries no video files.
+- The weekly blog is written by src/lib/blog-writer.server.ts from Google News headlines and called only by the managed cron route /api/public/jobs/weekly-blog, so no public caller can spend AI usage.
+- Cookie consent goes only through src/lib/consent.ts (Consent Mode); the defaults script in __root head must stay the first script.

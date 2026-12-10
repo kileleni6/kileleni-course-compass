@@ -14,10 +14,15 @@ import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as BlogRouteImport } from './routes/blog'
+import { Route as ContactRouteImport } from './routes/contact'
 import { Route as CoursesRouteImport } from './routes/courses'
 import { Route as PathsRouteImport } from './routes/paths'
+import { Route as PortfolioRouteImport } from './routes/portfolio'
+import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as RefundRouteImport } from './routes/refund'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as StoreRouteImport } from './routes/store'
+import { Route as TermsRouteImport } from './routes/terms'
 import { Route as VerifyRouteImport } from './routes/verify'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
@@ -26,9 +31,11 @@ import { Route as CoursesSlugRouteImport } from './routes/courses_.$slug'
 import { Route as VerifyCodeRouteImport } from './routes/verify_.$code'
 import { Route as AuthenticatedAdminCommunityRouteImport } from './routes/_authenticated/admin_.community'
 import { Route as AuthenticatedAdminContentRouteImport } from './routes/_authenticated/admin_.content'
+import { Route as AuthenticatedAdminPortfolioRouteImport } from './routes/_authenticated/admin_.portfolio'
 import { Route as AuthenticatedLearnCourseIdRouteImport } from './routes/_authenticated/learn.$courseId'
 import { Route as AuthenticatedQuizQuizIdRouteImport } from './routes/_authenticated/quiz.$quizId'
 import { Route as ApiPublicSnippeWebhookRouteImport } from './routes/api/public/snippe-webhook'
+import { Route as ApiPublicJobsWeeklyBlogRouteImport } from './routes/api/public/jobs/weekly-blog'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -54,6 +61,11 @@ const BlogRoute = BlogRouteImport.update({
   path: '/blog',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CoursesRoute = CoursesRouteImport.update({
   id: '/courses',
   path: '/courses',
@@ -64,6 +76,21 @@ const PathsRoute = PathsRouteImport.update({
   path: '/paths',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PortfolioRoute = PortfolioRouteImport.update({
+  id: '/portfolio',
+  path: '/portfolio',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RefundRoute = RefundRouteImport.update({
+  id: '/refund',
+  path: '/refund',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ResetPasswordRoute = ResetPasswordRouteImport.update({
   id: '/reset-password',
   path: '/reset-password',
@@ -72,6 +99,11 @@ const ResetPasswordRoute = ResetPasswordRouteImport.update({
 const StoreRoute = StoreRouteImport.update({
   id: '/store',
   path: '/store',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermsRoute = TermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
 const VerifyRoute = VerifyRouteImport.update({
@@ -116,6 +148,12 @@ const AuthenticatedAdminContentRoute =
     path: '/admin/content',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedAdminPortfolioRoute =
+  AuthenticatedAdminPortfolioRouteImport.update({
+    id: '/admin_/portfolio',
+    path: '/admin/portfolio',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedLearnCourseIdRoute =
   AuthenticatedLearnCourseIdRouteImport.update({
     id: '/learn/$courseId',
@@ -132,16 +170,26 @@ const ApiPublicSnippeWebhookRoute = ApiPublicSnippeWebhookRouteImport.update({
   path: '/api/public/snippe-webhook',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicJobsWeeklyBlogRoute = ApiPublicJobsWeeklyBlogRouteImport.update({
+  id: '/api/public/jobs/weekly-blog',
+  path: '/api/public/jobs/weekly-blog',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/auth': typeof AuthRoute
   '/blog': typeof BlogRoute
+  '/contact': typeof ContactRoute
   '/courses': typeof CoursesRoute
   '/paths': typeof PathsRoute
+  '/portfolio': typeof PortfolioRoute
+  '/privacy': typeof PrivacyRoute
+  '/refund': typeof RefundRoute
   '/reset-password': typeof ResetPasswordRoute
   '/store': typeof StoreRoute
+  '/terms': typeof TermsRoute
   '/verify': typeof VerifyRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
@@ -150,19 +198,26 @@ export interface FileRoutesByFullPath {
   '/verify/$code': typeof VerifyCodeRoute
   '/admin/community': typeof AuthenticatedAdminCommunityRoute
   '/admin/content': typeof AuthenticatedAdminContentRoute
+  '/admin/portfolio': typeof AuthenticatedAdminPortfolioRoute
   '/learn/$courseId': typeof AuthenticatedLearnCourseIdRoute
   '/quiz/$quizId': typeof AuthenticatedQuizQuizIdRoute
   '/api/public/snippe-webhook': typeof ApiPublicSnippeWebhookRoute
+  '/api/public/jobs/weekly-blog': typeof ApiPublicJobsWeeklyBlogRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/auth': typeof AuthRoute
   '/blog': typeof BlogRoute
+  '/contact': typeof ContactRoute
   '/courses': typeof CoursesRoute
   '/paths': typeof PathsRoute
+  '/portfolio': typeof PortfolioRoute
+  '/privacy': typeof PrivacyRoute
+  '/refund': typeof RefundRoute
   '/reset-password': typeof ResetPasswordRoute
   '/store': typeof StoreRoute
+  '/terms': typeof TermsRoute
   '/verify': typeof VerifyRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
@@ -171,9 +226,11 @@ export interface FileRoutesByTo {
   '/verify/$code': typeof VerifyCodeRoute
   '/admin/community': typeof AuthenticatedAdminCommunityRoute
   '/admin/content': typeof AuthenticatedAdminContentRoute
+  '/admin/portfolio': typeof AuthenticatedAdminPortfolioRoute
   '/learn/$courseId': typeof AuthenticatedLearnCourseIdRoute
   '/quiz/$quizId': typeof AuthenticatedQuizQuizIdRoute
   '/api/public/snippe-webhook': typeof ApiPublicSnippeWebhookRoute
+  '/api/public/jobs/weekly-blog': typeof ApiPublicJobsWeeklyBlogRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -182,10 +239,15 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/auth': typeof AuthRoute
   '/blog': typeof BlogRoute
+  '/contact': typeof ContactRoute
   '/courses': typeof CoursesRoute
   '/paths': typeof PathsRoute
+  '/portfolio': typeof PortfolioRoute
+  '/privacy': typeof PrivacyRoute
+  '/refund': typeof RefundRoute
   '/reset-password': typeof ResetPasswordRoute
   '/store': typeof StoreRoute
+  '/terms': typeof TermsRoute
   '/verify': typeof VerifyRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
@@ -194,9 +256,11 @@ export interface FileRoutesById {
   '/verify_/$code': typeof VerifyCodeRoute
   '/_authenticated/admin_/community': typeof AuthenticatedAdminCommunityRoute
   '/_authenticated/admin_/content': typeof AuthenticatedAdminContentRoute
+  '/_authenticated/admin_/portfolio': typeof AuthenticatedAdminPortfolioRoute
   '/_authenticated/learn/$courseId': typeof AuthenticatedLearnCourseIdRoute
   '/_authenticated/quiz/$quizId': typeof AuthenticatedQuizQuizIdRoute
   '/api/public/snippe-webhook': typeof ApiPublicSnippeWebhookRoute
+  '/api/public/jobs/weekly-blog': typeof ApiPublicJobsWeeklyBlogRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -205,10 +269,15 @@ export interface FileRouteTypes {
     | '/about'
     | '/auth'
     | '/blog'
+    | '/contact'
     | '/courses'
     | '/paths'
+    | '/portfolio'
+    | '/privacy'
+    | '/refund'
     | '/reset-password'
     | '/store'
+    | '/terms'
     | '/verify'
     | '/admin'
     | '/dashboard'
@@ -217,19 +286,26 @@ export interface FileRouteTypes {
     | '/verify/$code'
     | '/admin/community'
     | '/admin/content'
+    | '/admin/portfolio'
     | '/learn/$courseId'
     | '/quiz/$quizId'
     | '/api/public/snippe-webhook'
+    | '/api/public/jobs/weekly-blog'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/about'
     | '/auth'
     | '/blog'
+    | '/contact'
     | '/courses'
     | '/paths'
+    | '/portfolio'
+    | '/privacy'
+    | '/refund'
     | '/reset-password'
     | '/store'
+    | '/terms'
     | '/verify'
     | '/admin'
     | '/dashboard'
@@ -238,9 +314,11 @@ export interface FileRouteTypes {
     | '/verify/$code'
     | '/admin/community'
     | '/admin/content'
+    | '/admin/portfolio'
     | '/learn/$courseId'
     | '/quiz/$quizId'
     | '/api/public/snippe-webhook'
+    | '/api/public/jobs/weekly-blog'
   id:
     | '__root__'
     | '/'
@@ -248,10 +326,15 @@ export interface FileRouteTypes {
     | '/about'
     | '/auth'
     | '/blog'
+    | '/contact'
     | '/courses'
     | '/paths'
+    | '/portfolio'
+    | '/privacy'
+    | '/refund'
     | '/reset-password'
     | '/store'
+    | '/terms'
     | '/verify'
     | '/_authenticated/admin'
     | '/_authenticated/dashboard'
@@ -260,9 +343,11 @@ export interface FileRouteTypes {
     | '/verify_/$code'
     | '/_authenticated/admin_/community'
     | '/_authenticated/admin_/content'
+    | '/_authenticated/admin_/portfolio'
     | '/_authenticated/learn/$courseId'
     | '/_authenticated/quiz/$quizId'
     | '/api/public/snippe-webhook'
+    | '/api/public/jobs/weekly-blog'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -271,15 +356,21 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   AuthRoute: typeof AuthRoute
   BlogRoute: typeof BlogRoute
+  ContactRoute: typeof ContactRoute
   CoursesRoute: typeof CoursesRoute
   PathsRoute: typeof PathsRoute
+  PortfolioRoute: typeof PortfolioRoute
+  PrivacyRoute: typeof PrivacyRoute
+  RefundRoute: typeof RefundRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   StoreRoute: typeof StoreRoute
+  TermsRoute: typeof TermsRoute
   VerifyRoute: typeof VerifyRoute
   BlogSlugRoute: typeof BlogSlugRoute
   CoursesSlugRoute: typeof CoursesSlugRoute
   VerifyCodeRoute: typeof VerifyCodeRoute
   ApiPublicSnippeWebhookRoute: typeof ApiPublicSnippeWebhookRoute
+  ApiPublicJobsWeeklyBlogRoute: typeof ApiPublicJobsWeeklyBlogRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -319,6 +410,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/courses': {
       id: '/courses'
       path: '/courses'
@@ -333,6 +431,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PathsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/portfolio': {
+      id: '/portfolio'
+      path: '/portfolio'
+      fullPath: '/portfolio'
+      preLoaderRoute: typeof PortfolioRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/refund': {
+      id: '/refund'
+      path: '/refund'
+      fullPath: '/refund'
+      preLoaderRoute: typeof RefundRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/reset-password': {
       id: '/reset-password'
       path: '/reset-password'
@@ -345,6 +464,13 @@ declare module '@tanstack/react-router' {
       path: '/store'
       fullPath: '/store'
       preLoaderRoute: typeof StoreRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terms': {
+      id: '/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof TermsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/verify': {
@@ -403,6 +529,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminContentRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/admin_/portfolio': {
+      id: '/_authenticated/admin_/portfolio'
+      path: '/admin/portfolio'
+      fullPath: '/admin/portfolio'
+      preLoaderRoute: typeof AuthenticatedAdminPortfolioRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/learn/$courseId': {
       id: '/_authenticated/learn/$courseId'
       path: '/learn/$courseId'
@@ -424,6 +557,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicSnippeWebhookRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/jobs/weekly-blog': {
+      id: '/api/public/jobs/weekly-blog'
+      path: '/api/public/jobs/weekly-blog'
+      fullPath: '/api/public/jobs/weekly-blog'
+      preLoaderRoute: typeof ApiPublicJobsWeeklyBlogRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -432,6 +572,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
   AuthenticatedAdminCommunityRoute: typeof AuthenticatedAdminCommunityRoute
   AuthenticatedAdminContentRoute: typeof AuthenticatedAdminContentRoute
+  AuthenticatedAdminPortfolioRoute: typeof AuthenticatedAdminPortfolioRoute
   AuthenticatedLearnCourseIdRoute: typeof AuthenticatedLearnCourseIdRoute
   AuthenticatedQuizQuizIdRoute: typeof AuthenticatedQuizQuizIdRoute
 }
@@ -441,6 +582,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
   AuthenticatedAdminCommunityRoute: AuthenticatedAdminCommunityRoute,
   AuthenticatedAdminContentRoute: AuthenticatedAdminContentRoute,
+  AuthenticatedAdminPortfolioRoute: AuthenticatedAdminPortfolioRoute,
   AuthenticatedLearnCourseIdRoute: AuthenticatedLearnCourseIdRoute,
   AuthenticatedQuizQuizIdRoute: AuthenticatedQuizQuizIdRoute,
 }
@@ -454,15 +596,21 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   AuthRoute: AuthRoute,
   BlogRoute: BlogRoute,
+  ContactRoute: ContactRoute,
   CoursesRoute: CoursesRoute,
   PathsRoute: PathsRoute,
+  PortfolioRoute: PortfolioRoute,
+  PrivacyRoute: PrivacyRoute,
+  RefundRoute: RefundRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   StoreRoute: StoreRoute,
+  TermsRoute: TermsRoute,
   VerifyRoute: VerifyRoute,
   BlogSlugRoute: BlogSlugRoute,
   CoursesSlugRoute: CoursesSlugRoute,
   VerifyCodeRoute: VerifyCodeRoute,
   ApiPublicSnippeWebhookRoute: ApiPublicSnippeWebhookRoute,
+  ApiPublicJobsWeeklyBlogRoute: ApiPublicJobsWeeklyBlogRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

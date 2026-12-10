@@ -16,6 +16,8 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { SessionProvider } from "@/components/session";
 import { SiteHeader, SiteFooter } from "@/components/site-shell";
 import { Toaster } from "@/components/ui/sonner";
+import { CookieBanner } from "@/components/cookie-banner";
+import consentDefaults from "@/lib/consent-defaults.txt?raw";
 
 function NotFoundComponent() {
   return (
@@ -79,6 +81,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
+    scripts: [{ children: consentDefaults }],
     // Replace these placeholders with the app's name and description when first building the app.
     // Each content route, / included, must still set its own head(). Never add og:image or
     // twitter:image here: every page without its own would inherit the root's preview image.
@@ -110,7 +113,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="sw">
       <head>
         <HeadContent />
       </head>
@@ -128,9 +131,10 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       <SessionProvider><LanguageProvider>
-        <SiteHeader />
+        <div id="page-root"><SiteHeader />
         <main><Outlet /></main>
-        <SiteFooter />
+        <SiteFooter /></div>
+        <CookieBanner />
         <Toaster richColors />
       </LanguageProvider></SessionProvider>
     </QueryClientProvider>
