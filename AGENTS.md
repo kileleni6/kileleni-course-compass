@@ -39,3 +39,7 @@ use the editor.
 - Certificates are issued only by the claim_certificate database function, which checks all lessons and quizzes, so completion can't be faked from the client.
 - Product download links live in admin-only product_files and are released only by get_product_download to owners, so the store never exposes files to non-buyers.
 - Points and badges are computed from progress, passed quizzes and certificates in src/lib/growth.ts, not stored, so they can't drift or be faked.
+
+- Paid course access comes only from syncSnippePayment (src/lib/snippe.server.ts), which re-reads the status from Snippe's API, because webhook bodies are unsigned hints.
+- UI phrases go through src/lib/i18n.tsx (Swahili default, English fallback), so new strings stay translatable.
+- Lesson videos are YouTube/Vimeo links embedded via src/lib/video.ts, so hosting carries no video files.

@@ -179,6 +179,51 @@ export type Database = {
         }
         Relationships: []
       }
+      course_payments: {
+        Row: {
+          amount_tzs: number
+          course_id: string
+          created_at: string
+          id: string
+          phone: string
+          reference: string | null
+          status: string
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          amount_tzs: number
+          course_id: string
+          created_at?: string
+          id?: string
+          phone: string
+          reference?: string | null
+          status?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          amount_tzs?: number
+          course_id?: string
+          created_at?: string
+          id?: string
+          phone?: string
+          reference?: string | null
+          status?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "course_payments_course_id_fkey"
+            columns: ["course_id"]
+            isOneToOne: false
+            referencedRelation: "courses"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       course_reviews: {
         Row: {
           comment: string

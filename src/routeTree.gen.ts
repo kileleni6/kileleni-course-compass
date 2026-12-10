@@ -28,6 +28,7 @@ import { Route as AuthenticatedAdminCommunityRouteImport } from './routes/_authe
 import { Route as AuthenticatedAdminContentRouteImport } from './routes/_authenticated/admin_.content'
 import { Route as AuthenticatedLearnCourseIdRouteImport } from './routes/_authenticated/learn.$courseId'
 import { Route as AuthenticatedQuizQuizIdRouteImport } from './routes/_authenticated/quiz.$quizId'
+import { Route as ApiPublicSnippeWebhookRouteImport } from './routes/api/public/snippe-webhook'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -126,6 +127,11 @@ const AuthenticatedQuizQuizIdRoute = AuthenticatedQuizQuizIdRouteImport.update({
   path: '/quiz/$quizId',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const ApiPublicSnippeWebhookRoute = ApiPublicSnippeWebhookRouteImport.update({
+  id: '/api/public/snippe-webhook',
+  path: '/api/public/snippe-webhook',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -146,6 +152,7 @@ export interface FileRoutesByFullPath {
   '/admin/content': typeof AuthenticatedAdminContentRoute
   '/learn/$courseId': typeof AuthenticatedLearnCourseIdRoute
   '/quiz/$quizId': typeof AuthenticatedQuizQuizIdRoute
+  '/api/public/snippe-webhook': typeof ApiPublicSnippeWebhookRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -166,6 +173,7 @@ export interface FileRoutesByTo {
   '/admin/content': typeof AuthenticatedAdminContentRoute
   '/learn/$courseId': typeof AuthenticatedLearnCourseIdRoute
   '/quiz/$quizId': typeof AuthenticatedQuizQuizIdRoute
+  '/api/public/snippe-webhook': typeof ApiPublicSnippeWebhookRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -188,6 +196,7 @@ export interface FileRoutesById {
   '/_authenticated/admin_/content': typeof AuthenticatedAdminContentRoute
   '/_authenticated/learn/$courseId': typeof AuthenticatedLearnCourseIdRoute
   '/_authenticated/quiz/$quizId': typeof AuthenticatedQuizQuizIdRoute
+  '/api/public/snippe-webhook': typeof ApiPublicSnippeWebhookRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -210,6 +219,7 @@ export interface FileRouteTypes {
     | '/admin/content'
     | '/learn/$courseId'
     | '/quiz/$quizId'
+    | '/api/public/snippe-webhook'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -230,6 +240,7 @@ export interface FileRouteTypes {
     | '/admin/content'
     | '/learn/$courseId'
     | '/quiz/$quizId'
+    | '/api/public/snippe-webhook'
   id:
     | '__root__'
     | '/'
@@ -251,6 +262,7 @@ export interface FileRouteTypes {
     | '/_authenticated/admin_/content'
     | '/_authenticated/learn/$courseId'
     | '/_authenticated/quiz/$quizId'
+    | '/api/public/snippe-webhook'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -267,6 +279,7 @@ export interface RootRouteChildren {
   BlogSlugRoute: typeof BlogSlugRoute
   CoursesSlugRoute: typeof CoursesSlugRoute
   VerifyCodeRoute: typeof VerifyCodeRoute
+  ApiPublicSnippeWebhookRoute: typeof ApiPublicSnippeWebhookRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -404,6 +417,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedQuizQuizIdRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/api/public/snippe-webhook': {
+      id: '/api/public/snippe-webhook'
+      path: '/api/public/snippe-webhook'
+      fullPath: '/api/public/snippe-webhook'
+      preLoaderRoute: typeof ApiPublicSnippeWebhookRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -442,6 +462,7 @@ const rootRouteChildren: RootRouteChildren = {
   BlogSlugRoute: BlogSlugRoute,
   CoursesSlugRoute: CoursesSlugRoute,
   VerifyCodeRoute: VerifyCodeRoute,
+  ApiPublicSnippeWebhookRoute: ApiPublicSnippeWebhookRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

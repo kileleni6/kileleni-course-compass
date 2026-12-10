@@ -19,4 +19,5 @@
 ## Subsequent stages from the brief (not included in this foundation)
 - Memberships, affiliate commissions and payouts, transactional emails, reports, instructor permissions.
 - AI assistant, webinars, community.
-- Business-owned legal policies, refund terms, contact information, and launch security review.
+- Business-owned legal policies, refund terms, contact information, and launch security review.- [ ] Translate the remaining page text (courses, lessons, dashboard) into all 8 languages — header, footer and checkout are done
+- [ ] Owner: move Thinkific lesson videos to YouTube and paste links into each lesson

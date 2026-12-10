@@ -68,10 +68,10 @@ export const getAdminCourses = createServerFn({ method: "GET" }).middleware([req
   return data ?? [];
 });
 export const adminOptions = () => queryOptions({ queryKey: ["admin-courses"], queryFn: () => getAdminCourses() });
-export const saveCourse = createServerFn({ method: "POST" }).middleware([requireSupabaseAuth]).inputValidator(z.object({ id: z.guid().optional(), title: z.string().min(3).max(160), slug: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/), description: z.string().min(10), category: z.string().min(1), instructor: z.string().min(1), price_cents: z.number().int().min(0), duration_minutes: z.number().int().positive(), level: z.enum(["Beginner", "Intermediate", "Advanced"]), status: z.enum(["draft", "published"]), image_key: z.enum(["design", "code", "marketing", "business"]) })).handler(async ({ data, context }) => {
+export const saveCourse = createServerFn({ method: "POST" }).middleware([requireSupabaseAuth]).inputValidator(z.object({ id: z.guid().optional(), title: z.string().min(3).max(160), slug: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/), description: z.string().min(10), category: z.string().min(1), instructor: z.string().min(1), price_cents: z.number().int().min(0), duration_minutes: z.number().int().positive(), level: z.enum(["Beginner", "Intermediate", "Advanced"]), status: z.enum(["draft", "published"]), image_key: z.enum(["design", "code", "marketing", "business"]), currency: z.string().optional() })).handler(async ({ data, context }) => {
   const { data: allowed } = await context.supabase.rpc("has_role", { _user_id: context.userId, _role: "admin" });
   if (!allowed) throw new Error("Administrator access required.");
-  const { id, ...course } = data;
+  const { id, currency: _c, ...rest } = data; const course = { ...rest, currency: "TZS" };
   const result = id ? await context.supabase.from("courses").update(course).eq("id", id).select().single() : await context.supabase.from("courses").insert(course).select().single();
   if (result.error) throw new Error("Course could not be saved. Check that its URL is unique.");
   return result.data;

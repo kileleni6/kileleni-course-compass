@@ -11,6 +11,7 @@ import {
 import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
+import { LanguageProvider } from "@/lib/i18n";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { SessionProvider } from "@/components/session";
 import { SiteHeader, SiteFooter } from "@/components/site-shell";
@@ -126,12 +127,12 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <SessionProvider>
+      <SessionProvider><LanguageProvider>
         <SiteHeader />
         <main><Outlet /></main>
         <SiteFooter />
         <Toaster richColors />
-      </SessionProvider>
+      </LanguageProvider></SessionProvider>
     </QueryClientProvider>
   );
 }

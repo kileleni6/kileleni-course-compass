@@ -29,6 +29,13 @@
       "when": 1796749274161,
       "tag": "0003_discussions_store_paths",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796905913079,
+      "tag": "0004_snippe_payments",
+      "breakpoints": true
     }
   ]
 }
