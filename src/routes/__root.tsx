@@ -91,6 +91,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { title: "Kileleni — Keep growing" },
       { name: "description", content: "Discover your next chapter with Kileleni courses and practical learning." },
       { name: "author", content: "Kileleni" },
+      { name: "google-adsense-account", content: "ca-pub-1793997565767955" },
       { property: "og:title", content: "Kileleni — Keep growing" },
       { property: "og:description", content: "Courses for curious minds and ambitious futures." },
       { property: "og:type", content: "website" },
