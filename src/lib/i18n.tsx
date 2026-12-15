@@ -1,4 +1,7 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+import en from "./locales/en";
+import sw from "./locales/sw";
+import { formatPrice } from "./catalog";
 
 export const languages = [
   { code: "sw", label: "Kiswahili" }, { code: "en", label: "English" }, { code: "fr", label: "Français" }, { code: "ar", label: "العربية" },
@@ -6,35 +9,39 @@ export const languages = [
 ] as const;
 export type Lang = (typeof languages)[number]["code"];
 type Dict = Record<string, string>;
-const en: Dict = { "nav.portfolio": "Portfolio", "legal.privacy": "Privacy policy", "legal.terms": "Terms of use", "legal.refund": "Refund policy", "legal.contact": "Contact us",
-  "cookie.title": "Your privacy choices", "cookie.text": "Choose whether we may measure visits and allow Google to use cookies for ads. Necessary storage keeps the site working.", "cookie.reject": "Reject all", "cookie.accept": "Accept all", "cookie.settings": "Cookie settings", "cookie.necessary": "Necessary", "cookie.always": "Always on", "cookie.analytics": "Analytics, provided by Lovable", "cookie.visits": "We count visits without identifying you.", "cookie.advertising": "Advertising, provided by Google", "cookie.ads": "Allows Google to show and personalize ads.", "cookie.gpc": "Your browser's privacy signal applies, so this stays off.", "cookie.save": "Save choices",
-  "pf.heading": "Investments and projects.", "pf.intro": "A look at how Mr. Kileleni builds wealth in Tanzania and the software he builds as an indie developer.", "pf.invest": "Investments", "pf.investCopy": "Shares on the DSE, UTT AMIS funds, government bonds and crypto.", "pf.build": "Projects I have built", "pf.buildCopy": "Websites, mobile apps and browser extensions.", "pf.open": "Open", "pf.soon": "Coming soon.", "pf.disclaimer": "Shared for education only. This is not financial advice.", "pf.kind.shares": "Shares (DSE)", "pf.kind.utt": "UTT AMIS", "pf.kind.bonds": "Government bonds", "pf.kind.crypto": "Crypto", "pf.kind.project": "Project", "pf.kind.app": "Mobile app", "pf.kind.extension": "Extension",
-  "nav.courses": "Explore courses", "nav.paths": "Paths", "nav.store": "Store", "nav.blog": "Blog", "nav.about": "Our story", "nav.learning": "My learning", "nav.classroom": "My classroom", "nav.login": "Log in", "nav.start": "Get started", "nav.verify": "Verify a certificate", "footer.tag": "A little curiosity. A world of possibility.", "lang": "Language",
-  "pay.name": "Your full name", "pay.phone": "Mobile money number", "pay.button": "Pay with mobile money", "pay.sent": "Check your phone and enter your PIN to approve.", "pay.approve": "We sent a payment request to your phone. Approve it with your PIN, then press the button below.", "pay.check": "I have paid — open my course", "pay.done": "Payment received. Welcome to your course!", "pay.pending": "Still waiting for your approval. Try again in a moment.", "pay.failed": "The payment did not go through. Please try again." };
-const dicts: Record<Lang, Dict> = {
-  en,
-  sw: { "nav.portfolio": "Portfolio", "legal.privacy": "Sera ya faragha", "legal.terms": "Masharti ya matumizi", "legal.refund": "Sera ya kurejesha fedha", "legal.contact": "Wasiliana nasi",
-    "cookie.title": "Chaguo zako za faragha", "cookie.text": "Chagua kama tunaweza kupima ziara na kuruhusu Google kutumia cookies kwa matangazo. Hifadhi muhimu hufanya tovuti ifanye kazi.", "cookie.reject": "Kataa zote", "cookie.accept": "Kubali zote", "cookie.settings": "Mipangilio ya cookies", "cookie.necessary": "Muhimu", "cookie.always": "Huwashwa daima", "cookie.analytics": "Takwimu, zinazotolewa na Lovable", "cookie.visits": "Tunahesabu ziara bila kukutambulisha.", "cookie.advertising": "Matangazo, yanayotolewa na Google", "cookie.ads": "Inaruhusu Google kuonyesha na kubinafsisha matangazo.", "cookie.gpc": "Ishara ya faragha ya kivinjari chako inatumika, hivyo hii imezimwa.", "cookie.save": "Hifadhi chaguo",
-    "pf.heading": "Uwekezaji na miradi.", "pf.intro": "Jinsi Mr. Kileleni anavyojenga utajiri Tanzania, na programu anazotengeneza kama msanidi huru.", "pf.invest": "Uwekezaji", "pf.investCopy": "Hisa za DSE, mifuko ya UTT AMIS, hatifungani za Serikali na crypto.", "pf.build": "Miradi niliyotengeneza", "pf.buildCopy": "Tovuti, programu za simu na extensions za kivinjari.", "pf.open": "Fungua", "pf.soon": "Inakuja hivi karibuni.", "pf.disclaimer": "Imeshirikishwa kwa kuelimisha tu. Huu si ushauri wa kifedha.", "pf.kind.shares": "Hisa (DSE)", "pf.kind.utt": "UTT AMIS", "pf.kind.bonds": "Hatifungani za Serikali", "pf.kind.crypto": "Crypto", "pf.kind.project": "Mradi", "pf.kind.app": "Programu ya simu", "pf.kind.extension": "Extension",
-    "nav.courses": "Gundua kozi", "nav.paths": "Njia za kujifunza", "nav.store": "Duka", "nav.blog": "Blogu", "nav.about": "Hadithi yetu", "nav.learning": "Masomo yangu", "nav.classroom": "Darasa langu", "nav.login": "Ingia", "nav.start": "Anza sasa", "nav.verify": "Thibitisha cheti", "footer.tag": "Udadisi kidogo. Ulimwengu wa fursa.", "lang": "Lugha",
-    "pay.name": "Jina lako kamili", "pay.phone": "Namba ya pesa ya simu", "pay.button": "Lipa kwa pesa ya simu", "pay.sent": "Angalia simu yako na uweke PIN kuthibitisha.", "pay.approve": "Tumetuma ombi la malipo kwenye simu yako. Thibitisha kwa PIN, kisha bonyeza kitufe hapa chini.", "pay.check": "Nimelipa — fungua kozi yangu", "pay.done": "Malipo yamepokelewa. Karibu kwenye kozi yako!", "pay.pending": "Bado tunasubiri uthibitisho wako. Jaribu tena baada ya muda mfupi.", "pay.failed": "Malipo hayakufanikiwa. Tafadhali jaribu tena." },
-  fr: { "nav.courses": "Explorer les cours", "nav.paths": "Parcours", "nav.store": "Boutique", "nav.blog": "Blog", "nav.about": "Notre histoire", "nav.learning": "Mon apprentissage", "nav.classroom": "Ma classe", "nav.login": "Connexion", "nav.start": "Commencer", "nav.verify": "Vérifier un certificat", "footer.tag": "Un peu de curiosité. Un monde de possibilités.", "lang": "Langue" },
-  ar: { "nav.courses": "استكشف الدورات", "nav.paths": "المسارات", "nav.store": "المتجر", "nav.blog": "المدونة", "nav.about": "قصتنا", "nav.learning": "تعلّمي", "nav.classroom": "فصلي", "nav.login": "تسجيل الدخول", "nav.start": "ابدأ الآن", "nav.verify": "التحقق من شهادة", "footer.tag": "قليل من الفضول. عالم من الإمكانيات.", "lang": "اللغة" },
-  pt: { "nav.courses": "Explorar cursos", "nav.paths": "Trilhas", "nav.store": "Loja", "nav.blog": "Blog", "nav.about": "Nossa história", "nav.learning": "Meu aprendizado", "nav.classroom": "Minha sala", "nav.login": "Entrar", "nav.start": "Começar", "nav.verify": "Verificar certificado", "footer.tag": "Um pouco de curiosidade. Um mundo de possibilidades.", "lang": "Idioma" },
-  es: { "nav.courses": "Explorar cursos", "nav.paths": "Rutas", "nav.store": "Tienda", "nav.blog": "Blog", "nav.about": "Nuestra historia", "nav.learning": "Mi aprendizaje", "nav.classroom": "Mi aula", "nav.login": "Iniciar sesión", "nav.start": "Empezar", "nav.verify": "Verificar certificado", "footer.tag": "Un poco de curiosidad. Un mundo de posibilidades.", "lang": "Idioma" },
-  de: { "nav.courses": "Kurse entdecken", "nav.paths": "Lernpfade", "nav.store": "Shop", "nav.blog": "Blog", "nav.about": "Unsere Geschichte", "nav.learning": "Mein Lernen", "nav.classroom": "Mein Klassenzimmer", "nav.login": "Anmelden", "nav.start": "Loslegen", "nav.verify": "Zertifikat prüfen", "footer.tag": "Ein wenig Neugier. Eine Welt voller Möglichkeiten.", "lang": "Sprache" },
-  zh: { "nav.courses": "浏览课程", "nav.paths": "学习路径", "nav.store": "商店", "nav.blog": "博客", "nav.about": "我们的故事", "nav.learning": "我的学习", "nav.classroom": "我的教室", "nav.login": "登录", "nav.start": "开始", "nav.verify": "验证证书", "footer.tag": "一点好奇心，无限可能。", "lang": "语言" },
+type Vars = Record<string, string | number>;
+// Swahili and English ship with every page; the other six load only when a visitor picks them.
+const dicts: Partial<Record<Lang, Dict>> = { sw, en };
+const loaders: Partial<Record<Lang, () => Promise<{ default: Dict }>>> = {
+  fr: () => import("./locales/fr"), ar: () => import("./locales/ar"), pt: () => import("./locales/pt"),
+  es: () => import("./locales/es"), de: () => import("./locales/de"), zh: () => import("./locales/zh"),
 };
-/** Looks up a phrase: chosen language, then English. */
-export const translate = (lang: Lang, key: string) => dicts[lang][key] ?? en[key] ?? key;
+export async function loadLanguage(lang: Lang) { const load = loaders[lang]; if (!dicts[lang] && load) dicts[lang] = (await load()).default; }
+/** Looks up a phrase: chosen language, then English; {name} markers are filled from vars. */
+export function translate(lang: Lang, key: string, vars?: Vars) {
+  let text = dicts[lang]?.[key] ?? en[key] ?? key;
+  if (vars) for (const [name, value] of Object.entries(vars)) text = text.split(`{${name}}`).join(String(value));
+  return text;
+}
 
 const Ctx = createContext<{ lang: Lang; setLang: (l: Lang) => void }>({ lang: "sw", setLang: () => {} });
 export function LanguageProvider({ children }: { children: ReactNode }) {
   const [lang, setLangState] = useState<Lang>("sw");
+  const [, setLoaded] = useState(0);
   useEffect(() => { const saved = localStorage.getItem("kileleni-lang"); const found = languages.find(l => l.code === saved); if (found) setLangState(found.code); }, []);
-  useEffect(() => { document.documentElement.lang = lang; document.documentElement.dir = lang === "ar" ? "rtl" : "ltr"; }, [lang]);
+  useEffect(() => { let active = true; document.documentElement.lang = lang; document.documentElement.dir = lang === "ar" ? "rtl" : "ltr"; void loadLanguage(lang).then(() => { if (active) setLoaded(n => n + 1); }); return () => { active = false; }; }, [lang]);
   const setLang = (l: Lang) => { setLangState(l); localStorage.setItem("kileleni-lang", l); };
   return <Ctx.Provider value={{ lang, setLang }}>{children}</Ctx.Provider>;
 }
 export const useLang = () => useContext(Ctx);
-export function useT() { const { lang } = useLang(); return (key: string) => translate(lang, key); }
+export function useT() { const { lang } = useLang(); return (key: string, vars?: Vars) => translate(lang, key, vars); }
+/** Phrases plus helpers for stored values: label() translates a category or level name, falling back to the name itself. */
+export function useI18n() {
+  const { lang } = useLang(); const t = useT();
+  const label = (group: string, value: string) => { const key = `${group}.${value}`; const text = t(key); return text === key ? value : text; };
+  const price = (cents: number, currency?: string) => cents === 0 ? t("common.free") : formatPrice(cents, currency);
+  const date = (value: string) => new Date(value).toLocaleDateString(lang);
+  return { t, lang, label, price, date };
+}
+/** A phrase as an element, for places that cannot call a hook. */
+export function T({ k }: { k: string }) { return <>{useT()(k)}</>; }
