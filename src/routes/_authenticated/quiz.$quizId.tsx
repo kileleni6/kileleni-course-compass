@@ -7,9 +7,9 @@ import { ArrowLeft, CheckCircle2, Timer, XCircle } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { quizOptions, submitQuiz } from "@/lib/extras.functions";
-import { pageHead } from "@/lib/catalog";
+import { translatedHead } from "@/lib/page-meta";
 export const Route = createFileRoute("/_authenticated/quiz/$quizId")({
-  head: () => pageHead("Quiz", "Check what you've learned.", true),
+  head: () => translatedHead("meta.quiz.t", "meta.quiz.d", true),
   loader: ({ context, params }) => context.queryClient.ensureQueryData(quizOptions(params.quizId)),
   errorComponent: () => <div className="container empty-state"><T k="quiz.enrollErr" /></div>,
   component: Quiz,

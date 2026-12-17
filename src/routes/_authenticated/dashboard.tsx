@@ -6,11 +6,12 @@ import { ArrowRight, BookOpen, CheckCircle2, Bookmark, Settings2 } from "lucide-
 import { Button } from "@/components/ui/button";
 import { CourseCard } from "@/components/course-card";
 import { dashboardOptions } from "@/lib/learning.functions";
-import { courseImage, pageHead } from "@/lib/catalog";
+import { courseImage } from "@/lib/catalog";
+import { translatedHead } from "@/lib/page-meta";
 import { progressPercent } from "@/lib/course-policy";
 import { MyCertificates } from "@/components/course-extras";
 import { Achievements } from "@/components/achievements";
-export const Route = createFileRoute("/_authenticated/dashboard")({ head: () => pageHead("My classroom", "Your enrolled courses, saved discoveries, and learning progress.", true), loader: ({ context }) => context.queryClient.ensureQueryData(dashboardOptions()), component: Dashboard });
+export const Route = createFileRoute("/_authenticated/dashboard")({ head: () => translatedHead("meta.dash.t", "meta.dash.d", true), loader: ({ context }) => context.queryClient.ensureQueryData(dashboardOptions()), component: Dashboard });
 function Dashboard() {
   const { t: tr, label: localLabel, price: localPrice, date: localDate, lang } = useI18n();
 

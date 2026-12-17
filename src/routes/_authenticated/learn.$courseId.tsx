@@ -9,10 +9,10 @@ import { Button } from "@/components/ui/button";
 import { learningOptions, saveProgress } from "@/lib/learning.functions";
 import { CourseExtras } from "@/components/course-extras";
 import { Comments } from "@/components/comments";
-import { pageHead } from "@/lib/catalog";
+import { translatedHead } from "@/lib/page-meta";
 import { progressPercent } from "@/lib/course-policy";
 import { embedUrl } from "@/lib/video";
-export const Route = createFileRoute("/_authenticated/learn/$courseId")({ head: () => pageHead("Your lesson", "Continue your private course lessons and save your progress.", true), loader: ({ context, params }) => context.queryClient.ensureQueryData(learningOptions(params.courseId)), component: Learning });
+export const Route = createFileRoute("/_authenticated/learn/$courseId")({ head: () => translatedHead("meta.learn.t", "meta.learn.d", true), loader: ({ context, params }) => context.queryClient.ensureQueryData(learningOptions(params.courseId)), component: Learning });
 function Learning() {
   const { t: tr, label: localLabel, price: localPrice, date: localDate, lang } = useI18n();
 

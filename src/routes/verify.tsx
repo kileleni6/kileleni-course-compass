@@ -3,8 +3,8 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
 import { ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { pageHead } from "@/lib/catalog";
-export const Route = createFileRoute("/verify")({ head: () => pageHead("Verify a certificate", "Check that a Kileleni certificate is genuine."), component: Verify });
+import { translatedHead } from "@/lib/page-meta";
+export const Route = createFileRoute("/verify")({ head: () => translatedHead("verify.title", "meta.verify.d"), component: Verify });
 function Verify() {
   const { t: tr, label: localLabel, price: localPrice, date: localDate, lang } = useI18n();
 

@@ -2,14 +2,14 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { ArrowUpRight, Bitcoin, Building2, Code2, Landmark, PiggyBank, Puzzle, Smartphone } from "lucide-react";
 import { portfolioOptions } from "@/lib/portfolio.functions";
-import { pageHead } from "@/lib/catalog";
-import { useT } from "@/lib/i18n";
+import { T, useT } from "@/lib/i18n";
+import { translatedHead } from "@/lib/page-meta";
 
 export const Route = createFileRoute("/portfolio")({
-  head: () => pageHead("Mr. Kileleni — Portfolio", "Uwekezaji wa Mr. Kileleni katika hisa za DSE, UTT AMIS, hatifungani za Serikali na crypto, pamoja na miradi yake ya programu."),
+  head: () => translatedHead("meta.portfolio.t", "meta.portfolio.d"),
   loader: ({ context }) => context.queryClient.ensureQueryData(portfolioOptions()),
-  errorComponent: () => <div className="container empty-state">Portfolio haikupakia.</div>,
-  notFoundComponent: () => <div className="container empty-state">Haipatikani.</div>,
+  errorComponent: () => <div className="container empty-state"><T k="common.loadErr" /></div>,
+  notFoundComponent: () => <div className="container empty-state"><T k="common.notFound" /></div>,
   component: Portfolio,
 });
 const icons = { shares: Building2, utt: PiggyBank, bonds: Landmark, crypto: Bitcoin, project: Code2, app: Smartphone, extension: Puzzle } as const;

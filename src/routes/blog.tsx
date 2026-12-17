@@ -3,12 +3,13 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { Search, Clock3 } from "lucide-react";
 import { postsOptions } from "@/lib/extras.functions";
-import { courseImage, pageHead } from "@/lib/catalog";
+import { courseImage } from "@/lib/catalog";
+import { translatedHead } from "@/lib/page-meta";
 import { readingMinutes } from "@/lib/content";
 type S = { q?: string | undefined; category?: string | undefined };
 export const Route = createFileRoute("/blog")({
   validateSearch: (s: Record<string, unknown>): S => ({ ...(typeof s["q"] === "string" ? { q: s["q"] } : {}), ...(typeof s["category"] === "string" ? { category: s["category"] } : {}) }),
-  head: () => pageHead("Blog", "Ideas, guides and stories to help you keep learning."),
+  head: () => translatedHead("meta.blog.t", "meta.blog.d"),
   loader: ({ context }) => context.queryClient.ensureQueryData(postsOptions()),
   errorComponent: () => <div className="container empty-state"><T k="common.loadErr" /></div>,
   notFoundComponent: () => <div className="container empty-state"><T k="common.notFound" /></div>,

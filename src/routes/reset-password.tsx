@@ -3,8 +3,8 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState, type FormEvent } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
-import { pageHead } from "@/lib/catalog";
-export const Route = createFileRoute("/reset-password")({ head: () => pageHead("Reset your password", "Securely set a new password for your Kileleni account.", true), component: ResetPassword });
+import { translatedHead } from "@/lib/page-meta";
+export const Route = createFileRoute("/reset-password")({ head: () => translatedHead("meta.reset.t", "meta.reset.d", true), component: ResetPassword });
 function ResetPassword() {
   const { t: tr, label: localLabel, price: localPrice, date: localDate, lang } = useI18n();
 

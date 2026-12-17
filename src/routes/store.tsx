@@ -8,10 +8,11 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { useSession } from "@/components/session";
 import { checkCoupon, claimProduct, getDownload, myProductsOptions, storeOptions } from "@/lib/community.functions";
-import { courseImage, formatPrice, pageHead } from "@/lib/catalog";
+import { courseImage } from "@/lib/catalog";
+import { translatedHead } from "@/lib/page-meta";
 import { discountedCents } from "@/lib/growth";
 export const Route = createFileRoute("/store")({
-  head: () => pageHead("Store", "Downloadable study resources and course bundles from Kileleni."),
+  head: () => translatedHead("meta.store.t", "meta.store.d"),
   loader: ({ context }) => context.queryClient.ensureQueryData(storeOptions()),
   errorComponent: () => <div className="container empty-state"><T k="common.loadErr" /></div>,
   notFoundComponent: () => <div className="container empty-state"><T k="common.notFound" /></div>,

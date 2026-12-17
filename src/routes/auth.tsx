@@ -5,9 +5,9 @@ import { ArrowRight, Mail, CheckCircle2 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { lovable } from "@/integrations/lovable";
 import { Button } from "@/components/ui/button";
-import { pageHead } from "@/lib/catalog";
+import { translatedHead } from "@/lib/page-meta";
 import { useSession } from "@/components/session";
-export const Route = createFileRoute("/auth")({ head: () => pageHead("Your classroom awaits", "Sign in or create a Kileleni account to save courses and continue learning.", true), component: Auth });
+export const Route = createFileRoute("/auth")({ head: () => translatedHead("meta.auth.t", "meta.auth.d", true), component: Auth });
 function Auth() {
   const { t: tr, label: localLabel, price: localPrice, date: localDate, lang } = useI18n();
 

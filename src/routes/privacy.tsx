@@ -1,16 +1,42 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { LegalPage, CONTACT } from "@/components/legal-page";
-import { pageHead } from "@/lib/catalog";
-export const Route = createFileRoute("/privacy")({ head: () => pageHead("Sera ya faragha", "Jinsi Kileleni inavyokusanya na kutumia taarifa zako."), component: Privacy });
-function Privacy() { return <LegalPage title="Sera ya faragha" updated="10 Desemba 2026">
-  <p>Sera hii inaeleza taarifa ambazo Kileleni (kileleni.net) inakusanya, kwa nini, na haki zako.</p>
-  <h2>Taarifa tunazokusanya</h2><ul><li>Akaunti: jina, barua pepe na picha ya wasifu unapojisajili kwa barua pepe au Google.</li><li>Masomo: kozi ulizojiunga nazo, maendeleo, maelezo yako, majibu ya maswali, vyeti, maoni na hakiki.</li><li>Malipo: jina na namba ya simu unayolipia kupitia Snippe (M-Pesa, Airtel Money, Mixx by Yas, Halotel). Hatuhifadhi PIN yako.</li><li>Jarida: barua pepe ukijiandikisha.</li></ul>
-  <h2>Wanaopokea taarifa</h2><ul><li>Mtoa huduma wetu wa akaunti na hifadhidata, anayehifadhi taarifa za akaunti na masomo.</li><li>Google, ukichagua kuingia kwa Google.</li><li>Snippe na kampuni ya simu yako, kwa ajili ya kuchakata malipo.</li><li>YouTube au Vimeo, video za masomo zinapochezwa; huduma hizi zinaweza kuweka cookies zao.</li><li>Google Fonts, inayopakia herufi za tovuti na kuona anwani yako ya IP.</li><li>Google AdSense, anayeweza kutumia cookies kuonyesha na kupima matangazo ukikubali chaguo la matangazo.</li></ul>
-  <h2>Takwimu za ziara</h2><p>Tunatumia takwimu za Lovable. Hazitumii cookies, hazihifadhi chochote kwenye kifaa chako, hazitunzi anwani za IP na hazikutambulishi. Lovable hukusanya data hii kwa niaba yetu. <a className="text-primary underline" href="https://lovable.dev/privacy" target="_blank" rel="noopener noreferrer">Sera ya faragha ya Lovable</a> inaeleza jinsi inavyoishughulikia.</p>
-  <p>Kwenye tovuti hii inarekodi kurasa unazotembelea, ulikotoka, nchi yako, kivinjari, mfumo wa uendeshaji na aina ya kifaa, muda unaokaa, kasi ya kurasa, makosa, na vitufe na viungo unavyobofya. Data ya kina hutunzwa kwa siku 90 na muhtasari wa kila siku kwa mwaka mmoja.</p>
-  <p>Pale tunapouliza kwanza, tunarekodi mibofyo tu baada ya kukubali. Kwingineko, tunairekodi hadi useme hapana. Kivinjari chako kikituma ishara ya Global Privacy Control, hatuirekodi kamwe. Chaguo lako huhifadhiwa kwenye kivinjari chako kwa miezi 6 baada ya kukataa na miezi 12 baada ya kukubali.</p>
-  <p>Tunahesabu takwimu za msingi za ziara kwa kila mgeni, vyovyote utakavyochagua kwenye bango la cookies: kurasa ulizotembelea, muda kwenye ukurasa, kasi ya ukurasa na makosa. Hii haitumii cookies na haikutambulishi.</p>
-  <h2>Matangazo ya Google</h2><p>Tunatumia Google AdSense kuonyesha matangazo. Google inaweza kutumia cookies au teknolojia sawa kuonyesha, kubinafsisha na kupima matangazo, kulingana na chaguo lako na sheria zinazohusika. Unaweza kubadilisha chaguo la matangazo wakati wowote kupitia <strong>Mipangilio ya cookies</strong> chini ya ukurasa. <a className="text-primary underline" href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">Soma jinsi Google inavyotumia taarifa kwenye matangazo</a>.</p>
-  <h2>Cookies na hifadhi ya kivinjari</h2><p>Mtoa huduma wetu wa kuhifadhi tovuti huweka cookie moja muhimu kabisa. Inahakikisha kila ukurasa unaopakia unatoka toleo moja la tovuti. Haina taarifa zako na inaisha ndani ya siku 7.</p><p>Kivinjari chako pia huhifadhi kuingia kwako kwenye akaunti, lugha uliyochagua na chaguo lako la cookies.</p>
-  <h2>Haki zako</h2><p>Unaweza kuomba nakala, marekebisho au kufutwa kwa taarifa zako kwa kuwasiliana nasi: <a className="text-primary" href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a> au {CONTACT.phone}.</p>
-</LegalPage>; }
+import { LegalPage, CONTACT, Rich, legalUpdated } from "@/components/legal-page";
+import { useI18n } from "@/lib/i18n";
+import { translatedHead } from "@/lib/page-meta";
+
+export const Route = createFileRoute("/privacy")({ head: () => translatedHead("legal.privacy", "privacy.meta"), component: Privacy });
+
+function Privacy() {
+  const { t, lang } = useI18n();
+  const mail = <a className="text-primary" href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>;
+  return <LegalPage title={t("legal.privacy")} updated={legalUpdated(lang)}>
+    <p>{t("privacy.intro")}</p>
+    <h2>{t("privacy.collect.h")}</h2>
+    <ul>
+      <li>{t("privacy.collect.account")}</li>
+      <li>{t("privacy.collect.study")}</li>
+      <li>{t("privacy.collect.pay")}</li>
+      <li>{t("privacy.collect.news")}</li>
+    </ul>
+    <h2>{t("privacy.who.h")}</h2>
+    <ul>
+      <li>{t("privacy.who.db")}</li>
+      <li>{t("privacy.who.google")}</li>
+      <li>{t("privacy.who.snippe")}</li>
+      <li>{t("privacy.who.video")}</li>
+      <li>{t("privacy.who.fonts")}</li>
+      <li>{t("privacy.who.ads")}</li>
+    </ul>
+    <h2>{t("privacy.stats.h")}</h2>
+    <p><Rich text={t("privacy.stats.p1")} parts={{ link: <a className="text-primary underline" href="https://lovable.dev/privacy" target="_blank" rel="noopener noreferrer">{t("privacy.stats.link")}</a> }} /></p>
+    <p>{t("privacy.stats.p2")}</p>
+    <p>{t("privacy.stats.p3")}</p>
+    <p>{t("privacy.stats.p4")}</p>
+    <h2>{t("privacy.ads.h")}</h2>
+    <p><Rich text={t("privacy.ads.p")} parts={{ settings: <strong>{t("cookie.settings")}</strong>, link: <a className="text-primary underline" href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">{t("privacy.ads.link")}</a> }} /></p>
+    <h2>{t("privacy.cookies.h")}</h2>
+    <p>{t("privacy.cookies.p1")}</p>
+    <p>{t("privacy.cookies.p2")}</p>
+    <h2>{t("privacy.rights.h")}</h2>
+    <p><Rich text={t("privacy.rights.p")} parts={{ email: mail, phone: CONTACT.phone }} /></p>
+  </LegalPage>;
+}

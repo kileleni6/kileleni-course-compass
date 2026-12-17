@@ -5,9 +5,9 @@ import { Search, SlidersHorizontal, ArrowRight } from "lucide-react";
 import { CourseCard } from "@/components/course-card";
 import { Button } from "@/components/ui/button";
 import { coursesOptions } from "@/lib/learning.functions";
-import { pageHead } from "@/lib/catalog";
+import { translatedHead } from "@/lib/page-meta";
 type SearchInput = { q?: string; category?: string; price?: string; level?: string; sort?: string };
-export const Route = createFileRoute("/courses")({ validateSearch: (s: Record<string, unknown>): SearchInput => ({ ...(typeof s["q"] === "string" ? { q: s["q"] } : {}), ...(typeof s["category"] === "string" ? { category: s["category"] } : {}), ...(typeof s["price"] === "string" ? { price: s["price"] } : {}), ...(typeof s["level"] === "string" ? { level: s["level"] } : {}), ...(typeof s["sort"] === "string" ? { sort: s["sort"] } : {}) }), head: () => pageHead("Explore courses", "Find your next skill. Browse Kileleni courses by topic, level, and price."), loader: ({ context }) => context.queryClient.ensureQueryData(coursesOptions()), component: Courses });
+export const Route = createFileRoute("/courses")({ validateSearch: (s: Record<string, unknown>): SearchInput => ({ ...(typeof s["q"] === "string" ? { q: s["q"] } : {}), ...(typeof s["category"] === "string" ? { category: s["category"] } : {}), ...(typeof s["price"] === "string" ? { price: s["price"] } : {}), ...(typeof s["level"] === "string" ? { level: s["level"] } : {}), ...(typeof s["sort"] === "string" ? { sort: s["sort"] } : {}) }), head: () => translatedHead("meta.courses.t", "meta.courses.d"), loader: ({ context }) => context.queryClient.ensureQueryData(coursesOptions()), component: Courses });
 function Courses() {
   const { t: tr, label: localLabel, price: localPrice, date: localDate, lang } = useI18n();
 

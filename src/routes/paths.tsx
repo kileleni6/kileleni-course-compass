@@ -3,9 +3,10 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { Route as RouteIcon } from "lucide-react";
 import { storeOptions } from "@/lib/community.functions";
-import { courseImage, duration, pageHead } from "@/lib/catalog";
+import { courseImage, duration } from "@/lib/catalog";
+import { translatedHead } from "@/lib/page-meta";
 export const Route = createFileRoute("/paths")({
-  head: () => pageHead("Learning paths", "Guided sequences of Kileleni courses that take you from first steps to confident skills."),
+  head: () => translatedHead("meta.paths.t", "meta.paths.d"),
   loader: ({ context }) => context.queryClient.ensureQueryData(storeOptions()),
   errorComponent: () => <div className="container empty-state"><T k="common.loadErr" /></div>,
   notFoundComponent: () => <div className="container empty-state"><T k="common.notFound" /></div>,

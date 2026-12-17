@@ -4,10 +4,10 @@ import { useSuspenseQuery } from "@tanstack/react-query";
 import { BookOpen, Printer, XCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { verifyOptions } from "@/lib/extras.functions";
-import { pageHead } from "@/lib/catalog";
+import { translatedHead } from "@/lib/page-meta";
 export const Route = createFileRoute("/verify_/$code")({
   loader: ({ context, params }) => context.queryClient.ensureQueryData(verifyOptions(params.code)),
-  head: () => pageHead("Certificate", "A Kileleni certificate of completion.", true),
+  head: () => translatedHead("meta.cert.t", "meta.cert.d", true),
   errorComponent: () => <div className="container empty-state"><T k="verify.err" /></div>,
   notFoundComponent: () => <div className="container empty-state"><T k="verify.nfTitle" /></div>,
   component: Certificate,

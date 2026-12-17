@@ -11,7 +11,8 @@ import {
 import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
-import { LanguageProvider, T, useI18n } from "@/lib/i18n";
+import { LanguageProvider, T, translate, useI18n } from "@/lib/i18n";
+import { DocumentTitle } from "@/components/document-title";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { SessionProvider } from "@/components/session";
 import { SiteHeader, SiteFooter } from "@/components/site-shell";
@@ -74,20 +75,22 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
-  head: () => ({
+  head: () => {
+    const title = translate("sw", "meta.root.t");
+    const description = translate("sw", "meta.root.d");
+    return {
     scripts: [{ children: consentDefaults }],
-    // Replace these placeholders with the app's name and description when first building the app.
     // Each content route, / included, must still set its own head(). Never add og:image or
     // twitter:image here: every page without its own would inherit the root's preview image.
     meta: [
       { charSet: "utf-8" },
-      { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Kileleni — Keep growing" },
-      { name: "description", content: "Discover your next chapter with Kileleni courses and practical learning." },
+      { name: "viewport", content: "width=device-width, initial-scale-1" },
+      { title },
+      { name: "description", content: description },
       { name: "author", content: "Kileleni" },
       { name: "google-adsense-account", content: "ca-pub-1793997565767955" },
-      { property: "og:title", content: "Kileleni — Keep growing" },
-      { property: "og:description", content: "Courses for curious minds and ambitious futures." },
+      { property: "og:title", content: title },
+      { property: "og:description", content: description },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -99,7 +102,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
     ],
-  }),
+  };
+  },
   shellComponent: RootShell,
   component: RootComponent,
   notFoundComponent: NotFoundComponent,
@@ -130,6 +134,7 @@ function RootComponent() {
         <main><Outlet /></main>
         <SiteFooter /></div>
         <CookieBanner />
+        <DocumentTitle />
         <Toaster richColors />
       </LanguageProvider></SessionProvider>
     </QueryClientProvider>

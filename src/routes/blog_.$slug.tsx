@@ -9,10 +9,11 @@ import { ArticleBody } from "@/components/article-body";
 import { Comments } from "@/components/comments";
 import { postOptions } from "@/lib/extras.functions";
 import { courseImage, pageHead } from "@/lib/catalog";
+import { translatedHead } from "@/lib/page-meta";
 import { readingMinutes } from "@/lib/content";
 export const Route = createFileRoute("/blog_/$slug")({
   loader: ({ context, params }) => context.queryClient.ensureQueryData(postOptions(params.slug)),
-  head: ({ loaderData }) => loaderData ? pageHead(loaderData.post.title, loaderData.post.seo_description || loaderData.post.excerpt) : pageHead("Article", "Kileleni blog", true),
+  head: ({ loaderData }) => loaderData ? pageHead(loaderData.post.title, loaderData.post.seo_description || loaderData.post.excerpt) : translatedHead("meta.article.t", "meta.article.d", true),
   errorComponent: () => <div className="container empty-state"><T k="common.loadErr" /></div>,
   notFoundComponent: () => <div className="container empty-state"><T k="blog.notFound" /></div>,
   component: Article,

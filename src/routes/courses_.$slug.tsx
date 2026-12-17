@@ -1,4 +1,4 @@
-import { T, useI18n } from "@/lib/i18n";
+import { T, translate, useI18n } from "@/lib/i18n";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useSuspenseQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
@@ -8,11 +8,11 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { courseOptions, enrollFree } from "@/lib/learning.functions";
 import { MobileMoneyCheckout } from "@/components/mobile-money-checkout";
-import { courseImage, duration, formatPrice, pageHead } from "@/lib/catalog";
+import { courseImage, duration, pageHead } from "@/lib/catalog";
 import { canEnrollFree } from "@/lib/course-policy";
 import { useSession } from "@/components/session";
 import { CourseReviews } from "@/components/course-reviews";
-export const Route = createFileRoute("/courses_/$slug")({ loader: ({ context, params }) => context.queryClient.ensureQueryData(courseOptions(params.slug)), head: ({ loaderData }) => pageHead(loaderData?.course.title ?? "Course unavailable", loaderData?.course.description ?? "Find your next course on Kileleni."), component: CourseDetail });
+export const Route = createFileRoute("/courses_/$slug")({ loader: ({ context, params }) => context.queryClient.ensureQueryData(courseOptions(params.slug)), head: ({ loaderData }) => pageHead(loaderData?.course.title ?? translate("sw", "course.unavailable"), loaderData?.course.description ?? translate("sw", "meta.courses.d")), component: CourseDetail });
 function CourseDetail() {
   const { t: tr, label: localLabel, price: localPrice, date: localDate, lang } = useI18n();
 

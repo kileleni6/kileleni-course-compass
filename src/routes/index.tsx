@@ -6,9 +6,10 @@ import { ArrowRight, ArrowUpRight, Search, Sparkles, BookOpen, Award, PlayCircle
 import { Button } from "@/components/ui/button";
 import { CourseCard } from "@/components/course-card";
 import { coursesOptions } from "@/lib/learning.functions";
-import { heroImage, pageHead } from "@/lib/catalog";
+import { heroImage } from "@/lib/catalog";
+import { translatedHead } from "@/lib/page-meta";
 
-export const Route = createFileRoute("/")({ head: () => pageHead("Courses for your next chapter", "Explore practical courses in design, development, marketing, and business. Learn at your own pace with Kileleni."), loader: ({ context }) => context.queryClient.ensureQueryData(coursesOptions()), component: Index });
+export const Route = createFileRoute("/")({ head: () => translatedHead("meta.home.t", "meta.home.d"), loader: ({ context }) => context.queryClient.ensureQueryData(coursesOptions()), component: Index });
 const categories = [{ name: "Design", icon: PenTool, copy: "Make something great" }, { name: "Development", icon: Code2, copy: "Build your next idea" }, { name: "Marketing", icon: Megaphone, copy: "Reach the right people" }, { name: "Business", icon: BriefcaseBusiness, copy: "Turn ideas into impact" }, { name: "Photography", icon: Camera, copy: "See a new perspective" }, { name: "Personal growth", icon: ChartNoAxesCombined, copy: "Invest in yourself" }];
 function Index() {
   const { t: tr, label: localLabel, price: localPrice, date: localDate, lang } = useI18n();
