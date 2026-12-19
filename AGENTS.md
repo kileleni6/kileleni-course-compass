@@ -45,3 +45,4 @@ use the editor.
 - Lesson videos are YouTube/Vimeo links embedded via src/lib/video.ts, so hosting carries no video files.
 - The weekly blog is written by src/lib/blog-writer.server.ts from Google News headlines and called only by the managed cron route /api/public/jobs/weekly-blog, so no public caller can spend AI usage.
 - Cookie consent goes only through src/lib/consent.ts (Consent Mode); the defaults script in __root head must stay the first script.
+- The sitemap reads published content with unique-slug pagination and a bounded URL count, because API response caps must not hide public pages from crawlers.

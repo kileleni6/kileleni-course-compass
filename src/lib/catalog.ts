@@ -11,6 +11,6 @@ const images: Record<string, string> = { design: design.url, code: code.url, mar
 export const courseImage = (key: string) => images[key] ?? design.url;
 export const formatPrice = (cents: number, currency = "TZS") => cents === 0 ? "Bure" : new Intl.NumberFormat("en-TZ", { style: "currency", currency, maximumFractionDigits: 0 }).format(cents / 100);
 export const duration = (minutes: number) => `${Math.floor(minutes / 60)}h${minutes % 60 ? ` ${minutes % 60}m` : ""}`;
-export function pageHead(title: string, description: string, privatePage = false) {
-  return { meta: [{ title: `${title} | Kileleni` }, { name: "description", content: description }, { property: "og:title", content: `${title} | Kileleni` }, { property: "og:description", content: description }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }, ...(privatePage ? [{ name: "robots", content: "noindex, nofollow" }] : [])] };
+export function pageHead(title: string, description: string, privatePage = false, pathname?: string, kind = "website") {
+  return { meta: [{ title: `${title} | Kileleni` }, { name: "description", content: description }, { property: "og:title", content: `${title} | Kileleni` }, { property: "og:description", content: description }, { property: "og:type", content: kind }, ...(pathname ? [{ property: "og:url", content: `https://kileleni.net${pathname}` }] : []), { name: "twitter:card", content: "summary_large_image" }, ...(privatePage ? [{ name: "robots", content: "noindex, nofollow" }] : [])], ...(pathname ? { links: [{ rel: "canonical", href: `https://kileleni.net${pathname}` }] } : {}) };
 }

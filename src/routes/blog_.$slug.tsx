@@ -13,7 +13,11 @@ import { translatedHead } from "@/lib/page-meta";
 import { readingMinutes } from "@/lib/content";
 export const Route = createFileRoute("/blog_/$slug")({
   loader: ({ context, params }) => context.queryClient.ensureQueryData(postOptions(params.slug)),
-  head: ({ loaderData }) => loaderData ? pageHead(loaderData.post.title, loaderData.post.seo_description || loaderData.post.excerpt) : translatedHead("meta.article.t", "meta.article.d", true),
+  head: ({ loaderData, params }) => {
+    if (!loaderData) return translatedHead("meta.article.t", "meta.article.d", true);
+    const post = loaderData.post;
+    return { ...pageHead(post.title, post.seo_description || post.excerpt, false, `/blog/${encodeURIComponent(params.slug)}`, "article"), scripts: [{ type: "application/ld+json", children: JSON.stringify({ "@context": "https://schema.org", "@type": "BlogPosting", headline: post.title, description: post.seo_description || post.excerpt, datePublished: post.published_at, author: { "@type": "Person", name: post.author }, publisher: { "@type": "Organization", name: "Kileleni" }, mainEntityOfPage: `https://kileleni.net/blog/${encodeURIComponent(params.slug)}`, inLanguage: ["sw", "en"] }) }] };
+  },
   errorComponent: () => <div className="container empty-state"><T k="common.loadErr" /></div>,
   notFoundComponent: () => <div className="container empty-state"><T k="blog.notFound" /></div>,
   component: Article,

@@ -12,7 +12,7 @@ export function Rich({ text, parts }: { text: string; parts?: Record<string, Rea
   let index = 0;
   while ((match = re.exec(text))) {
     if (match.index > last) chunks.push(text.slice(last, match.index));
-    chunks.push(<Fragment key={`${match[1]}-${index++}`}>{parts?.[match[1]] ?? match[0]}</Fragment>);
+    chunks.push(<Fragment key={`${match[1]}-${index++}`}>{parts?.[match[1] ?? ""] ?? match[0]}</Fragment>);
     last = match.index + match[0].length;
   }
   if (last < text.length) chunks.push(text.slice(last));

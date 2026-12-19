@@ -3,7 +3,11 @@ import { translate, type Lang } from "./i18n";
 
 /** Document title and description for the default language, used before the visitor's choice loads. */
 export function translatedHead(titleKey: string, descriptionKey: string, privatePage = false, lang: Lang = "sw") {
-  return pageHead(translate(lang, titleKey), translate(lang, descriptionKey), privatePage);
+  const path = Object.entries(exact).find(([, keys]) => keys[0] === titleKey)?.[0];
+  // Search crawlers see both supported SEO languages; the selected UI language
+  // still controls the browser title through DocumentTitle.
+  const description = privatePage ? translate(lang, descriptionKey) : `${translate("sw", descriptionKey)} ${translate("en", descriptionKey)}`;
+  return pageHead(translate(lang, titleKey), description, privatePage, path);
 }
 
 const exact: Record<string, [string, string]> = {

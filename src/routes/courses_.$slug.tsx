@@ -12,7 +12,11 @@ import { courseImage, duration, pageHead } from "@/lib/catalog";
 import { canEnrollFree } from "@/lib/course-policy";
 import { useSession } from "@/components/session";
 import { CourseReviews } from "@/components/course-reviews";
-export const Route = createFileRoute("/courses_/$slug")({ loader: ({ context, params }) => context.queryClient.ensureQueryData(courseOptions(params.slug)), head: ({ loaderData }) => pageHead(loaderData?.course.title ?? translate("sw", "course.unavailable"), loaderData?.course.description ?? translate("sw", "meta.courses.d")), component: CourseDetail });
+export const Route = createFileRoute("/courses_/$slug")({ loader: ({ context, params }) => context.queryClient.ensureQueryData(courseOptions(params.slug)), head: ({ loaderData, params }) => {
+  const course = loaderData?.course;
+  const head = pageHead(course?.title ?? translate("sw", "course.unavailable"), course?.description ?? translate("sw", "meta.courses.d"), !course, `/courses/${encodeURIComponent(params.slug)}`);
+  return { ...head, ...(course ? { scripts: [{ type: "application/ld+json", children: JSON.stringify({ "@context": "https://schema.org", "@type": "Course", name: course.title, description: course.description, url: `https://kileleni.net/courses/${encodeURIComponent(params.slug)}`, provider: { "@type": "Organization", name: "Kileleni", url: "https://kileleni.net" }, inLanguage: "sw", offers: { "@type": "Offer", price: course.price_cents / 100, priceCurrency: course.currency, category: course.price_cents ? "Paid" : "Free" } }) }] } : {}) };
+}, component: CourseDetail });
 function CourseDetail() {
   const { t: tr, label: localLabel, price: localPrice, date: localDate, lang } = useI18n();
 

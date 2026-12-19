@@ -13,8 +13,8 @@
 
 ## Pending launch dependencies
 - [ ] Paid checkout (courses and store products, coupons applied at checkout) and verified payment webhooks — awaits confirmed seller country, payment-provider approval, and real product pricing.
-- [ ] Production video lessons — awaits original curriculum and video-hosting account/content.
-- [ ] Initial administrator assignment — awaits confirmed account to grant administration access.
+- [x] First production course: 9 DSE shares lessons from YouTube at TZS 50,000.
+- [x] Administrator access assigned to the owner account.
 
 ## Subsequent stages from the brief (not included in this foundation)
 - Memberships, affiliate commissions and payouts, transactional emails, reports, instructor permissions.
@@ -24,4 +24,6 @@
 - [x] Google AdSense on blog articles only, with advertising consent controls.
 - [ ] Store checkout for paid ebooks (TZS 10,000) via Snippe — courses already sell.
 - [ ] Owner: review the legal pages, and replace sample portfolio items with real ones.- [ ] Translate the remaining page text (home, courses, lessons, dashboard, store) into Swahili first, then the other 6 languages — header, footer, checkout, portfolio, cookie banner and legal pages are done
-- [ ] Owner: move Thinkific lesson videos to YouTube and paste links into each lesson
+- [x] First YouTube playlist connected to a published paid course.
+- [ ] Owner: confirm exact video lengths (15-minute estimates used per lesson).
+- [x] Branded favicon, public page canonicals, bilingual search descriptions and dynamic sitemap.
